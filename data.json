@@ -1,10 +1,11 @@
-
 {
   "categories": [
     "软件破解",
     "漫剧工作台",
     "AI漫剧",
-    "其他资料"
+    "其他资料",
+    "剪辑教程",
+    "币圈教学"
   ],
   "resources": [
     {
@@ -59,14 +60,14 @@
       "id": "resource_007",
       "title": "风灯《AI漫剧导演级创作实战课》",
       "category": "AI漫剧",
-      "description": "AI漫剧导演级创作实战课程",
+      "description": "AI漫剧导演级创作课程",
       "baidu": "",
       "quark": "我用夸克网盘给你分享了「风灯《AI漫剧导演级创作实战课》」，点击链接或复制整段内容，打开「夸克网盘APP」即可获取。\n/~843e3crIWY~:/\n链接：https://pan.quark.cn/s/d4a37f17320c"
     },
     {
       "id": "resource_008",
       "title": "剪映预设模板500套",
-      "category": "其他资料",
+      "category": "剪辑教程",
       "description": "剪映预设与模板资源",
       "baidu": "通过网盘分享的文件：剪映预设模板500套\n链接: https://pan.baidu.com/s/1WQyytgGCGe7QLcU-1-xoCw?pwd=8888 提取码: 8888",
       "quark": ""
@@ -75,14 +76,14 @@
       "id": "resource_009",
       "title": "少儿编程全套学习课件",
       "category": "其他资料",
-      "description": "少儿编程学习课件（点击保存立即查看）",
+      "description": "少儿编程学习课件",
       "baidu": "通过网盘分享的文件：少儿编程全套学习课件（点击保存立即查看）\n链接: https://pan.baidu.com/s/1eVfd6Cs6va6Y67Urm-1ZVA?pwd=8888 提取码: 8888",
       "quark": ""
     },
     {
       "id": "resource_010",
       "title": "数字货币K线全套教程",
-      "category": "其他资料",
+      "category": "币圈教学",
       "description": "数字货币K线学习教程",
       "baidu": "通过网盘分享的文件：数字货币k线全套教程\n链接: https://pan.baidu.com/s/1so2eKWXOcKY2iYdo91sKpA?pwd=8888 提取码: 8888",
       "quark": ""
@@ -90,7 +91,7 @@
     {
       "id": "resource_011",
       "title": "熊猫玩币付费课",
-      "category": "其他资料",
+      "category": "币圈教学",
       "description": "数字货币相关课程资料",
       "baidu": "通过网盘分享的文件：熊猫玩币付费课\n链接: https://pan.baidu.com/s/1QzCAHrMZ54LIyKQpRmodPQ?pwd=8888 提取码: 8888",
       "quark": ""
