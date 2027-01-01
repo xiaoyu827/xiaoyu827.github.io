@@ -1,106 +1,107 @@
+
 {
   "categories": [
-    "分镜生成skill",
-    "漫剧工作台",
     "软件破解",
-    "其他资料免费分享"
+    "漫剧工作台",
+    "AI漫剧",
+    "其他资料"
   ],
   "resources": [
     {
       "id": "resource_001",
-      "title": "分镜生成skill.zip",
-      "category": "分镜生成skill",
-      "description": "分镜生成相关资料",
-      "baidu": "https://pan.baidu.com/s/1SjZTKs_wQFHLN1LwPoz8-g?pwd=8888",
-      "quark": "https://pan.quark.cn/s/a160bafda428"
+      "title": "剪映破解版",
+      "category": "软件破解",
+      "description": "剪映相关软件资源",
+      "baidu": "通过网盘分享的文件：剪映破解版\n链接: https://pan.baidu.com/s/1A4XDJnr_UNae1HQLweC5gg?pwd=8888 提取码: 8888",
+      "quark": ""
     },
     {
       "id": "resource_002",
       "title": "漫剧工作台.zip",
       "category": "漫剧工作台",
-      "description": "AI漫剧工作台相关资料",
-      "baidu": "https://pan.baidu.com/s/1BSpQiHSUNZO2Bh0r5MQ0mA?pwd=8888",
-      "quark": "https://pan.quark.cn/s/918290c3b5c6"
+      "description": "漫剧工作台工具资源",
+      "baidu": "通过网盘分享的文件：漫剧工作台.zip\n链接: https://pan.baidu.com/s/1BSpQiHSUNZO2Bh0r5MQ0mA?pwd=8888 提取码: 8888",
+      "quark": "我用夸克网盘给你分享了「漫剧工作台.zip」，点击链接或复制整段内容，打开「夸克网盘APP」即可获取。\n/~79d63cqr4p~:/\n链接：https://pan.quark.cn/s/918290c3b5c6"
     },
     {
       "id": "resource_003",
-      "title": "提示词设计.zip",
-      "category": "分镜生成skill",
-      "description": "提示词设计资料",
-      "baidu": "https://pan.baidu.com/s/1u23aqa6Sgeu4SxpAhM0Cig?pwd=8888",
-      "quark": "https://pan.quark.cn/s/69c081b01f58"
+      "title": "分镜生成skill.zip",
+      "category": "AI漫剧",
+      "description": "AI漫剧分镜生成工具",
+      "baidu": "通过网盘分享的文件：分镜生成skill.zip\n链接: https://pan.baidu.com/s/1SjZTKs_wQFHLN1LwPoz8-g?pwd=8888 提取码: 8888",
+      "quark": "我用夸克网盘给你分享了「分镜生成skill.zip」，点击链接或复制整段内容，打开「夸克网盘APP」即可获取。\n/~22b13cqrF9~:/\n链接：https://pan.quark.cn/s/a160bafda428"
     },
     {
       "id": "resource_004",
-      "title": "秋秋AI提示词",
-      "category": "分镜生成skill",
-      "description": "AI提示词分享",
-      "baidu": "",
-      "quark": "https://pan.quark.cn/s/a7cdf749abdc"
+      "title": "提示词设计.zip",
+      "category": "AI漫剧",
+      "description": "AI创作提示词设计资源",
+      "baidu": "通过网盘分享的文件：提示词设计.zip\n链接: https://pan.baidu.com/s/1u23aqa6Sgeu4SxpAhM0Cig?pwd=8888 提取码: 8888",
+      "quark": "我用夸克网盘给你分享了「提示词设计.zip」，点击链接或复制整段内容，打开「夸克网盘APP」即可获取。\n/~e7183cqrEk~:/\n链接：https://pan.quark.cn/s/69c081b01f58"
     },
     {
       "id": "resource_005",
-      "title": "剪映预设模板500套",
-      "category": "其他资料免费分享",
-      "description": "剪映预设及模板资源",
-      "baidu": "https://pan.baidu.com/s/1WQyytgGCGe7QLcU-1-xoCw?pwd=8888",
-      "quark": ""
+      "title": "秋秋AI提示词",
+      "category": "AI漫剧",
+      "description": "AI创作提示词资源",
+      "baidu": "",
+      "quark": "我用夸克网盘给你分享了「秋秋AI提示词」，点击链接或复制整段内容，打开「夸克网盘APP」即可获取。\n/~3beb3cqsA9~:/\n链接：https://pan.quark.cn/s/a7cdf749abdc"
     },
     {
       "id": "resource_006",
-      "title": "少儿编程全套学习课件",
-      "category": "其他资料免费分享",
-      "description": "少儿编程学习课件",
-      "baidu": "https://pan.baidu.com/s/1eVfd6Cs6va6Y67Urm-1ZVA?pwd=8888",
+      "title": "AI漫剧全流程付费版",
+      "category": "AI漫剧",
+      "description": "AI漫剧全流程学习资料",
+      "baidu": "通过网盘分享的文件：ai漫剧全流程付费版\n链接: https://pan.baidu.com/s/1RnW-FX2Rvx5zyKCJfkKmPg?pwd=8888 提取码: 8888",
       "quark": ""
     },
     {
       "id": "resource_007",
-      "title": "AI漫剧全流程付费版",
-      "category": "漫剧工作台",
-      "description": "AI漫剧全流程学习资料",
-      "baidu": "https://pan.baidu.com/s/1RnW-FX2Rvx5zyKCJfkKmPg?pwd=8888",
-      "quark": ""
+      "title": "风灯《AI漫剧导演级创作实战课》",
+      "category": "AI漫剧",
+      "description": "AI漫剧导演级创作实战课程",
+      "baidu": "",
+      "quark": "我用夸克网盘给你分享了「风灯《AI漫剧导演级创作实战课》」，点击链接或复制整段内容，打开「夸克网盘APP」即可获取。\n/~843e3crIWY~:/\n链接：https://pan.quark.cn/s/d4a37f17320c"
     },
     {
       "id": "resource_008",
-      "title": "剪映破解版",
-      "category": "软件破解",
-      "description": "剪映相关软件资源",
-      "baidu": "https://pan.baidu.com/s/1A4XDJnr_UNae1HQLweC5gg?pwd=8888",
+      "title": "剪映预设模板500套",
+      "category": "其他资料",
+      "description": "剪映预设与模板资源",
+      "baidu": "通过网盘分享的文件：剪映预设模板500套\n链接: https://pan.baidu.com/s/1WQyytgGCGe7QLcU-1-xoCw?pwd=8888 提取码: 8888",
       "quark": ""
     },
     {
       "id": "resource_009",
-      "title": "数字货币K线全套教程",
-      "category": "其他资料免费分享",
-      "description": "数字货币K线学习教程",
-      "baidu": "https://pan.baidu.com/s/1so2eKWXOcKY2iYdo91sKpA?pwd=8888",
+      "title": "少儿编程全套学习课件",
+      "category": "其他资料",
+      "description": "少儿编程学习课件（点击保存立即查看）",
+      "baidu": "通过网盘分享的文件：少儿编程全套学习课件（点击保存立即查看）\n链接: https://pan.baidu.com/s/1eVfd6Cs6va6Y67Urm-1ZVA?pwd=8888 提取码: 8888",
       "quark": ""
     },
     {
       "id": "resource_010",
-      "title": "熊猫玩币付费课",
-      "category": "其他资料免费分享",
-      "description": "数字货币相关课程",
-      "baidu": "https://pan.baidu.com/s/1QzCAHrMZ54LIyKQpRmodPQ?pwd=8888",
+      "title": "数字货币K线全套教程",
+      "category": "其他资料",
+      "description": "数字货币K线学习教程",
+      "baidu": "通过网盘分享的文件：数字货币k线全套教程\n链接: https://pan.baidu.com/s/1so2eKWXOcKY2iYdo91sKpA?pwd=8888 提取码: 8888",
       "quark": ""
     },
     {
       "id": "resource_011",
-      "title": "港诡实录免安装繁体中文版",
-      "category": "其他资料免费分享",
-      "description": "国产游戏资源",
-      "baidu": "https://pan.baidu.com/s/1AZkxdycBmVFFAk_-9vT8-Q?pwd=8888",
+      "title": "熊猫玩币付费课",
+      "category": "其他资料",
+      "description": "数字货币相关课程资料",
+      "baidu": "通过网盘分享的文件：熊猫玩币付费课\n链接: https://pan.baidu.com/s/1QzCAHrMZ54LIyKQpRmodPQ?pwd=8888 提取码: 8888",
       "quark": ""
     },
     {
       "id": "resource_012",
-      "title": "风灯《AI漫剧导演级创作实战课》",
-      "category": "漫剧工作台",
-      "description": "AI漫剧导演级创作实战课程",
-      "baidu": "",
-      "quark": "https://pan.quark.cn/s/d4a37f17320c"
+      "title": "国产新游《港诡实录》免安装繁体中文版",
+      "category": "其他资料",
+      "description": "游戏相关资源",
+      "baidu": "通过网盘分享的文件：国产新游《港诡实录》免安装繁体中文版.zip\n链接: https://pan.baidu.com/s/1AZkxdycBmVFFAk_-9vT8-Q?pwd=8888 提取码: 8888",
+      "quark": ""
     }
   ]
 }
