@@ -1,39 +1,108 @@
+
 {
   "categories": [
-    "3qqqq"
+    "分镜生成skill",
+    "漫剧工作台",
+    "自研提示词大全",
+    "软件破解",
+    "其他资料免费分享"
   ],
   "resources": [
     {
-      "id": "r_mycwm7n1_7oa8y09",
-      "title": "1",
-      "category": "3qqqq",
-      "description": "1",
+      "id": "resource_001",
+      "title": "分镜生成skill.zip",
+      "category": "分镜生成skill",
+      "description": "分镜生成相关资料",
+      "baidu": "https://pan.baidu.com/s/1SjZTKs_wQFHLN1LwPoz8-g?pwd=8888",
+      "quark": "https://pan.quark.cn/s/a160bafda428"
+    },
+    {
+      "id": "resource_002",
+      "title": "漫剧工作台.zip",
+      "category": "漫剧工作台",
+      "description": "AI漫剧工作台相关资料",
+      "baidu": "https://pan.baidu.com/s/1BSpQiHSUNZO2Bh0r5MQ0mA?pwd=8888",
+      "quark": "https://pan.quark.cn/s/918290c3b5c6"
+    },
+    {
+      "id": "resource_003",
+      "title": "提示词设计.zip",
+      "category": "自研提示词大全",
+      "description": "提示词设计资料",
+      "baidu": "https://pan.baidu.com/s/1u23aqa6Sgeu4SxpAhM0Cig?pwd=8888",
+      "quark": "https://pan.quark.cn/s/69c081b01f58"
+    },
+    {
+      "id": "resource_004",
+      "title": "秋秋AI提示词",
+      "category": "自研提示词大全",
+      "description": "AI提示词分享",
+      "baidu": "",
+      "quark": "https://pan.quark.cn/s/a7cdf749abdc"
+    },
+    {
+      "id": "resource_005",
+      "title": "剪映预设模板500套",
+      "category": "其他资料免费分享",
+      "description": "剪映预设及模板资源",
+      "baidu": "https://pan.baidu.com/s/1WQyytgGCGe7QLcU-1-xoCw?pwd=8888",
+      "quark": ""
+    },
+    {
+      "id": "resource_006",
+      "title": "少儿编程全套学习课件",
+      "category": "其他资料免费分享",
+      "description": "少儿编程学习课件",
+      "baidu": "https://pan.baidu.com/s/1eVfd6Cs6va6Y67Urm-1ZVA?pwd=8888",
+      "quark": ""
+    },
+    {
+      "id": "resource_007",
+      "title": "AI漫剧全流程付费版",
+      "category": "漫剧工作台",
+      "description": "AI漫剧全流程学习资料",
+      "baidu": "https://pan.baidu.com/s/1RnW-FX2Rvx5zyKCJfkKmPg?pwd=8888",
+      "quark": ""
+    },
+    {
+      "id": "resource_008",
+      "title": "剪映破解版",
+      "category": "软件破解",
+      "description": "剪映相关软件资源",
+      "baidu": "https://pan.baidu.com/s/1A4XDJnr_UNae1HQLweC5gg?pwd=8888",
+      "quark": ""
+    },
+    {
+      "id": "resource_009",
+      "title": "数字货币K线全套教程",
+      "category": "其他资料免费分享",
+      "description": "数字货币K线学习教程",
+      "baidu": "https://pan.baidu.com/s/1so2eKWXOcKY2iYdo91sKpA?pwd=8888",
+      "quark": ""
+    },
+    {
+      "id": "resource_010",
+      "title": "熊猫玩币付费课",
+      "category": "其他资料免费分享",
+      "description": "数字货币相关课程",
+      "baidu": "https://pan.baidu.com/s/1QzCAHrMZ54LIyKQpRmodPQ?pwd=8888",
+      "quark": ""
+    },
+    {
+      "id": "resource_011",
+      "title": "港诡实录免安装繁体中文版",
+      "category": "其他资料免费分享",
+      "description": "国产游戏资源",
       "baidu": "https://pan.baidu.com/s/1AZkxdycBmVFFAk_-9vT8-Q?pwd=8888",
       "quark": ""
     },
     {
-      "id": "r_mycwjopu_p4ay50b",
-      "title": "222222322",
-      "category": "其他资料",
-      "description": "",
-      "baidu": "https://pan.baidu.com/s/1AZkxdycBmVFFAk_-9vT8-Q?pwd=8888",
-      "quark": ""
-    },
-    {
-      "id": "r_mycwj475_tw4dsyg",
-      "title": "4",
-      "category": "其他资料",
-      "description": "4",
-      "baidu": "https://pan.baidu.com/s/1AZkxdycBmVFFAk_-9vT8-Q?pwd=8888",
-      "quark": ""
-    },
-    {
-      "id": "r_mycwiczf_bg2ps46",
-      "title": "122222",
-      "category": "其他资料",
-      "description": "2222",
-      "baidu": "https://pan.baidu.com/s/1AZkxdycBmVFFAk_-9vT8-Q?pwd=8888",
-      "quark": ""
+      "id": "resource_012",
+      "title": "风灯《AI漫剧导演级创作实战课》",
+      "category": "漫剧工作台",
+      "description": "AI漫剧导演级创作实战课程",
+      "baidu": "",
+      "quark": "https://pan.quark.cn/s/d4a37f17320c"
     }
   ]
 }
