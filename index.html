@@ -7,14 +7,8 @@
 <title>网盘资料库</title>
 <style>
 :root{
-  --green:#247653;
-  --green-dark:#195c3e;
-  --green-light:#eaf5ef;
-  --ink:#202b25;
-  --muted:#7b8780;
-  --line:#e9eee9;
-  --bg:#f7f9f7;
-  --white:#fff;
+  --green:#247653;--green-light:#eaf5ef;--ink:#202b25;
+  --muted:#7b8780;--line:#e9eee9;--bg:#f7f9f7;
 }
 *{box-sizing:border-box}
 body{
@@ -22,7 +16,22 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
 }
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;border:0;border-radius:11px;padding:12px 18px;font-weight:700}
+button:hover{filter:brightness(.96)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:var(--green);color:#fff}
+.secondary{background:var(--green-light);color:var(--green)}
+.light{background:#f1f4f1;color:#46534a}
+.danger{background:#fff0ef;color:#c3483e}
+.small{font-size:13px;padding:8px 12px}
+input,textarea,select{
+  width:100%;border:1px solid #e2e8e3;border-radius:12px;
+  padding:13px 15px;background:#fff;color:var(--ink);outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:#76a88e;box-shadow:0 0 0 3px rgba(36,118,83,.09);
+}
+textarea{resize:vertical;min-height:105px;line-height:1.7}
 header{
   background:#fff;border-bottom:1px solid var(--line);
   padding:20px max(20px,calc((100% - 1160px)/2));
@@ -39,26 +48,6 @@ header{
 .hero{padding:25px 0}
 .hero h1{font-size:34px;margin:0 0 12px;letter-spacing:-1px}
 .hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
-button{
-  border:0;border-radius:11px;padding:12px 18px;
-  font-weight:700;transition:.18s;
-}
-button:hover{filter:brightness(.96);transform:translateY(-1px)}
-button:disabled{opacity:.6;cursor:not-allowed;transform:none}
-.primary{background:var(--green);color:#fff}
-.secondary{background:var(--green-light);color:var(--green)}
-.light{background:#f1f4f1;color:#46534a}
-.danger{background:#fff0ef;color:#c3483e}
-.small{font-size:13px;padding:8px 12px;border-radius:9px}
-input,textarea,select{
-  width:100%;border:1px solid #e2e8e3;border-radius:12px;
-  padding:13px 15px;background:#fff;color:var(--ink);outline:none;
-  transition:.2s;
-}
-input:focus,textarea:focus,select:focus{
-  border-color:#76a88e;box-shadow:0 0 0 3px rgba(36,118,83,.09);
-}
-textarea{resize:vertical;min-height:125px;line-height:1.75}
 .search-box{display:flex;gap:10px;margin:22px 0 18px}
 .search-box input{flex:1;min-width:0}
 .categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 27px}
@@ -84,8 +73,7 @@ textarea{resize:vertical;min-height:125px;line-height:1.75}
 .resource h3{font-size:17px;margin:0 0 9px;line-height:1.5;overflow-wrap:anywhere}
 .tag{
   display:inline-block;padding:5px 9px;border-radius:7px;
-  background:var(--green-light);color:var(--green);font-size:11px;
-  white-space:nowrap;
+  background:var(--green-light);color:var(--green);font-size:11px;white-space:nowrap;
 }
 .description{font-size:13px;color:var(--muted);line-height:1.7;margin:10px 0 15px}
 .resource-actions{display:flex;gap:9px;flex-wrap:wrap}
@@ -131,12 +119,6 @@ footer{text-align:center;color:#9aa49d;font-size:12px;padding:28px 15px 40px}
 .drive-title:before{
   content:"";width:4px;height:17px;background:var(--green);border-radius:4px;
 }
-.drive-card .form-group:last-child{margin-bottom:0}
-.detect-result{
-  display:none;margin-top:12px;padding:12px 14px;
-  background:var(--green-light);border-radius:10px;
-  color:var(--green);font-size:13px;line-height:1.8;
-}
 .admin-tools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 25px}
 .admin-list{border-top:1px solid var(--line);padding-top:20px}
 .admin-item{
@@ -147,7 +129,7 @@ footer{text-align:center;color:#9aa49d;font-size:12px;padding:28px 15px 40px}
 .admin-item-actions{display:flex;gap:7px;flex-shrink:0}
 .hidden{display:none!important}
 
-/* 复制失败时的手动复制窗口 */
+/* 备用复制窗口 */
 .copy-modal{
   position:fixed;inset:0;background:rgba(20,35,27,.58);
   z-index:60;display:none;align-items:center;justify-content:center;padding:18px;
@@ -160,24 +142,19 @@ footer{text-align:center;color:#9aa49d;font-size:12px;padding:28px 15px 40px}
 .copy-box h3{margin:0 0 8px;font-size:18px}
 .copy-box p{font-size:13px;color:var(--muted);line-height:1.7}
 .copy-box textarea{
-  min-height:170px;font-size:13px;word-break:break-all;
-  background:#fafcfa;
+  min-height:110px;font-size:13px;word-break:break-all;background:#fafcfa;
 }
 .copy-box-actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
-
 .toast{
   position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
   background:#26372d;color:#fff;padding:12px 18px;border-radius:12px;
-  font-size:13px;z-index:80;display:none;max-width:90%;
-  text-align:center;line-height:1.6;
+  font-size:13px;z-index:80;display:none;max-width:90%;text-align:center;
 }
 @media(max-width:700px){
   header{padding:15px 16px}
-  .brand-name{font-size:19px}
-  .brand-sub{font-size:11px}
+  .brand-name{font-size:19px}.brand-sub{font-size:11px}
   .container{padding:23px 16px 45px}
-  .hero{padding:20px 0}
-  .hero h1{font-size:27px}
+  .hero{padding:20px 0}.hero h1{font-size:27px}
   .resource-grid{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr;gap:0}
   .admin-box{padding:19px 15px;border-radius:16px}
@@ -256,27 +233,30 @@ footer{text-align:center;color:#9aa49d;font-size:12px;padding:28px 15px 40px}
         <input type="hidden" id="editId">
 
         <div class="form-group">
-          <label class="form-label">选择网盘类型</label>
-          <select id="driveType" onchange="updateDriveHint()">
+          <label class="form-label">网盘类型</label>
+          <select id="driveType" onchange="updateDriveTitle()">
             <option value="baidu">百度网盘</option>
             <option value="quark">夸克网盘</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">粘贴完整网盘分享内容</label>
-          <textarea id="pasteContent"
-            placeholder="把网盘复制出来的整段文字粘贴到这里。支持完整分享文字，也支持只粘贴链接。系统会自动识别链接、提取码和文件名称。"
-            oninput="parseShareText()"></textarea>
-          <div class="form-hint" id="driveHint">
-            支持百度网盘分享文本、链接中的 pwd 参数及“提取码”文字。
+        <div class="drive-card">
+          <div class="drive-title" id="driveTitle">百度网盘</div>
+          <div class="form-group">
+            <label class="form-label">粘贴网盘链接或完整分享内容 *</label>
+            <textarea id="shareInput" required
+              placeholder="粘贴百度网盘或夸克网盘链接，也可以粘贴完整分享文字。系统会自动提取其中的网址。"
+              oninput="previewLink()"></textarea>
+            <div class="form-hint">
+              只需要粘贴分享内容即可，不需要填写提取码。系统会自动识别网址。
+            </div>
+            <div id="linkPreview" class="form-hint"></div>
           </div>
-          <div class="detect-result" id="detectResult"></div>
         </div>
 
         <div class="form-group">
           <label class="form-label">资料名称 *</label>
-          <input id="titleInput" required placeholder="自动识别，也可以手动修改">
+          <input id="titleInput" required placeholder="例如：短视频选题与脚本模板">
         </div>
 
         <div class="form-grid">
@@ -301,11 +281,6 @@ footer{text-align:center;color:#9aa49d;font-size:12px;padding:28px 15px 40px}
           </div>
         </div>
 
-        <div class="form-hint">
-          发布后，系统会自动保存分享链接及原始分享文字。访客点击复制时，优先复制你粘贴的完整原文。
-          不需要单独填写提取码。
-        </div>
-
         <div class="admin-tools">
           <button type="submit" class="primary" id="saveButton">添加资料并发布</button>
           <button type="button" class="light" onclick="resetForm()">清空表单</button>
@@ -325,14 +300,14 @@ footer{text-align:center;color:#9aa49d;font-size:12px;padding:28px 15px 40px}
   </div>
 </div>
 
-<!-- 备用手动复制窗口 -->
+<!-- 浏览器不允许自动复制时的备用窗口 -->
 <div class="copy-modal" id="copyModal">
   <div class="copy-box">
-    <h3>请手动复制分享内容</h3>
-    <p>当前浏览器没有允许网页直接写入剪贴板。下面的内容已经自动选中，请按 Ctrl+C（Mac 按 Command+C）完成复制。</p>
+    <h3>复制链接</h3>
+    <p>浏览器没有允许网页直接写入剪贴板。链接已自动选中，请按 Ctrl+C（Mac 按 Command+C）复制。</p>
     <textarea id="manualCopyText" readonly></textarea>
     <div class="copy-box-actions">
-      <button class="primary" onclick="selectManualCopy()">重新选中全文</button>
+      <button class="primary" onclick="selectManualCopy()">重新选中链接</button>
       <button class="light" onclick="closeCopyModal()">关闭</button>
     </div>
   </div>
@@ -341,36 +316,32 @@ footer{text-align:center;color:#9aa49d;font-size:12px;padding:28px 15px 40px}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ==============================
-   GitHub 仓库配置
-   ============================== */
-const CONFIG = {
-  owner: "xiaoyu827",
-  repo: "xiaoyu827.github.io",
-  branch: "main",
-  dataPath: "data.json"
+/* GitHub 仓库配置 */
+const CONFIG={
+  owner:"xiaoyu827",
+  repo:"xiaoyu827.github.io",
+  branch:"main",
+  dataPath:"data.json"
 };
 
-const API_BASE = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}`;
+const API_BASE=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}`;
+const RAW_URL=`https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${CONFIG.dataPath}`;
 
-let githubToken = "";
-let resources = [];
-let selectedCategory = "全部资料";
-let toastTimer = null;
+let githubToken="";
+let resources=[];
+let selectedCategory="全部资料";
+let toastTimer=null;
 
-/* ==============================
-   基础功能
-   ============================== */
 function showToast(message){
   const el=document.getElementById("toast");
   el.textContent=message;
   el.style.display="block";
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.style.display="none",3200);
+  toastTimer=setTimeout(()=>el.style.display="none",3000);
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
+  return String(value??"").replace(/[&<>"']/g,c=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
@@ -382,7 +353,7 @@ function closeAdmin(){
   document.getElementById("adminModal").classList.remove("show");
 }
 document.getElementById("adminModal").addEventListener("click",e=>{
-  if(e.target.id==="adminModal") closeAdmin();
+  if(e.target.id==="adminModal")closeAdmin();
 });
 
 function githubHeaders(){
@@ -390,19 +361,81 @@ function githubHeaders(){
     "Accept":"application/vnd.github+json",
     "X-GitHub-Api-Version":"2022-11-28"
   };
-  if(githubToken) headers.Authorization=`Bearer ${githubToken}`;
+  if(githubToken)headers.Authorization=`Bearer ${githubToken}`;
   return headers;
 }
 
-/* ==============================
-   读取 GitHub 资料
-   ============================== */
-async function loadData(){
-  const url=`${API_BASE}/contents/${CONFIG.dataPath}?ref=${CONFIG.branch}&_=${Date.now()}`;
+/* 从粘贴内容中提取网盘网址 */
+function extractLink(text,type){
+  const matches=text.match(/https?:\/\/[^\s"'<>，。；;]+/gi)||[];
+  const links=matches.map(x=>x.replace(/[),，。；;]+$/g,""));
 
-  const response=await fetch(url,{
-    method:"GET",
-    headers:githubHeaders(),
+  return links.find(link=>{
+    if(type==="baidu")return /pan\.baidu\.com/i.test(link);
+    if(type==="quark")return /pan\.quark\.cn/i.test(link);
+    return false;
+  })||"";
+}
+
+/* 自动识别资料名称 */
+function extractTitle(text){
+  const patterns=[
+    /(?:通过网盘分享的文件|分享文件|文件名称)\s*[:：]\s*([^\r\n]+)/i,
+    /(?:文件名|名称)\s*[:：]\s*([^\r\n]+)/i
+  ];
+
+  for(const pattern of patterns){
+    const match=text.match(pattern);
+    if(match)return match[1].trim();
+  }
+
+  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const candidate=lines.find(line=>
+    !/https?:\/\//i.test(line)&&
+    !/提取码|访问码|密码|来自百度网盘|来自夸克网盘/i.test(line)&&
+    !/^链接\s*[:：]/i.test(line)&&
+    !/^--/.test(line)
+  );
+
+  if(candidate&&candidate.length<180){
+    return candidate.replace(/^通过网盘分享的文件\s*[:：]?\s*/,"").trim();
+  }
+  return "";
+}
+
+function updateDriveTitle(){
+  const type=document.getElementById("driveType").value;
+  document.getElementById("driveTitle").textContent=
+    type==="baidu"?"百度网盘":"夸克网盘";
+  previewLink();
+}
+
+function previewLink(){
+  const text=document.getElementById("shareInput").value.trim();
+  const type=document.getElementById("driveType").value;
+  const link=extractLink(text,type);
+  const preview=document.getElementById("linkPreview");
+
+  if(link){
+    preview.textContent="已识别链接："+link;
+    preview.style.color="#247653";
+
+    const title=document.getElementById("titleInput");
+    const extracted=extractTitle(text);
+    if(extracted&&!title.value.trim())title.value=extracted;
+  }else if(text){
+    preview.textContent="暂未识别到对应网盘链接，请检查网盘类型或粘贴内容。";
+    preview.style.color="#c3483e";
+  }else{
+    preview.textContent="";
+  }
+}
+
+/* =========================
+   首次打开：优先读取公开 JSON
+   ========================= */
+async function loadData(){
+  const response=await fetch(`${RAW_URL}?_=${Date.now()}`,{
     cache:"no-store"
   });
 
@@ -412,17 +445,18 @@ async function loadData(){
   }
 
   if(!response.ok){
-    const err=await response.json().catch(()=>({}));
-    throw new Error(err.message || `读取失败：${response.status}`);
+    throw new Error(`读取资料失败：${response.status}`);
   }
 
-  const result=await response.json();
-  const binary=atob(result.content.replace(/\s/g,""));
-  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-  const jsonText=new TextDecoder("utf-8").decode(bytes);
-
-  const parsed=JSON.parse(jsonText);
+  const parsed=await response.json();
   resources=Array.isArray(parsed)?parsed:[];
+  
+  /* 兼容旧版数据结构：保留原有链接，忽略旧提取码 */
+  resources=resources.map(item=>({
+    ...item,
+    baidu:item.baidu||"",
+    quark:item.quark||""
+  }));
 }
 
 async function refreshData(){
@@ -432,13 +466,11 @@ async function refreshData(){
     renderAdminList();
     showToast("资料已刷新");
   }catch(error){
-    showToast("刷新失败："+error.message);
+    showToast(error.message);
   }
 }
 
-/* ==============================
-   管理员登录
-   ============================== */
+/* 登录管理后台 */
 async function loginAdmin(){
   const token=document.getElementById("tokenInput").value.trim();
   if(!token){
@@ -452,7 +484,7 @@ async function loginAdmin(){
 
   try{
     const response=await fetch(
-      `${API_BASE}/contents/${CONFIG.dataPath}?ref=${CONFIG.branch}&_=${Date.now()}`,
+      `${API_BASE}/contents/${CONFIG.dataPath}?ref=${CONFIG.branch}`,
       {
         headers:{
           "Accept":"application/vnd.github+json",
@@ -463,10 +495,10 @@ async function loginAdmin(){
       }
     );
 
-    if(response.status===401 || response.status===403){
+    if(response.status===401||response.status===403){
       throw new Error("Token 无效或没有仓库 Contents 读取权限");
     }
-    if(response.status!==200 && response.status!==404){
+    if(response.status!==200&&response.status!==404){
       throw new Error("验证失败，请检查仓库权限和分支名称");
     }
 
@@ -497,152 +529,189 @@ function logoutAdmin(){
   showToast("已退出管理后台");
 }
 
-/* ==============================
-   网盘文本自动识别
-   ============================== */
-function extractLinks(text){
-  const matches=text.match(/https?:\/\/[^\s"'<>，。；;]+/gi)||[];
-  return matches.map(link=>link.replace(/[),，。；;]+$/g,""));
-}
+/* 保存到 GitHub */
+async function saveToGithub(){
+  const content=JSON.stringify(resources,null,2);
+  const bytes=new TextEncoder().encode(content);
+  let binary="";
+  bytes.forEach(byte=>binary+=String.fromCharCode(byte));
+  const encoded=btoa(binary);
 
-function extractCode(text){
-  const patterns=[
-    /提取码\s*[:：]\s*([a-zA-Z0-9]{3,12})/i,
-    /访问码\s*[:：]\s*([a-zA-Z0-9]{3,12})/i,
-    /密码\s*[:：]\s*([a-zA-Z0-9]{3,12})/i,
-    /邀请码\s*[:：]\s*([a-zA-Z0-9]{3,12})/i,
-    /[?&]pwd=([a-zA-Z0-9]{3,12})/i,
-    /[?&]password=([a-zA-Z0-9]{3,12})/i
-  ];
-
-  for(const pattern of patterns){
-    const match=text.match(pattern);
-    if(match) return match[1];
-  }
-  return "";
-}
-
-function detectDrive(text){
-  if(/pan\.baidu\.com/i.test(text)) return "baidu";
-  if(/pan\.quark\.cn/i.test(text)) return "quark";
-  return "";
-}
-
-function extractTitle(text){
-  const patterns=[
-    /(?:通过网盘分享的文件|分享文件|文件名称)\s*[:：]\s*([^\r\n]+)/i,
-    /(?:文件名|名称)\s*[:：]\s*([^\r\n]+)/i
-  ];
-
-  for(const pattern of patterns){
-    const match=text.match(pattern);
-    if(match) return match[1].trim();
-  }
-
-  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  const candidate=lines.find(line=>
-    !/https?:\/\//i.test(line) &&
-    !/提取码|访问码|密码|来自百度网盘|来自夸克网盘|邀请码/i.test(line) &&
-    !/^链接\s*[:：]/i.test(line) &&
-    !/^--/.test(line)
+  /* 每次写入前读取最新 SHA */
+  let sha=null;
+  const read=await fetch(
+    `${API_BASE}/contents/${CONFIG.dataPath}?ref=${CONFIG.branch}&_=${Date.now()}`,
+    {headers:githubHeaders(),cache:"no-store"}
   );
 
-  if(candidate && candidate.length<180){
-    return candidate.replace(/^通过网盘分享的文件\s*[:：]?\s*/,"").trim();
+  if(read.ok){
+    const latest=await read.json();
+    sha=latest.sha;
+  }else if(read.status!==404){
+    const err=await read.json().catch(()=>({}));
+    throw new Error(err.message||"读取 data.json 失败");
   }
-  return "";
+
+  const body={
+    message:"Update cloud drive resource library",
+    content:encoded,
+    branch:CONFIG.branch
+  };
+  if(sha)body.sha=sha;
+
+  const response=await fetch(`${API_BASE}/contents/${CONFIG.dataPath}`,{
+    method:"PUT",
+    headers:{
+      ...githubHeaders(),
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify(body)
+  });
+
+  if(!response.ok){
+    const err=await response.json().catch(()=>({}));
+    if(response.status===409||response.status===422){
+      throw new Error("资料可能刚被其他人修改，请刷新资料后再试。");
+    }
+    throw new Error(err.message||`发布失败：${response.status}`);
+  }
 }
 
-function updateDriveHint(){
-  const type=document.getElementById("driveType").value;
-  document.getElementById("driveHint").textContent=
-    type==="baidu"
-      ?"支持百度网盘完整分享文字、pwd 参数及“提取码”文字。"
-      :"支持夸克网盘完整分享文字及分享链接。若原文带有提取码，会保留原文。";
-}
+/* 添加或编辑资料 */
+async function saveResource(event){
+  event.preventDefault();
 
-function parseShareText(){
-  const text=document.getElementById("pasteContent").value.trim();
-  const result=document.getElementById("detectResult");
-
-  if(!text){
-    result.style.display="none";
+  if(!githubToken){
+    showToast("请先登录管理后台");
     return;
   }
 
-  const detected=detectDrive(text);
-  if(detected){
-    document.getElementById("driveType").value=detected;
-    updateDriveHint();
-  }
-
+  const title=document.getElementById("titleInput").value.trim();
   const type=document.getElementById("driveType").value;
-  const links=extractLinks(text);
-  const link=links.find(x=>
-    type==="baidu"?/pan\.baidu\.com/i.test(x):/pan\.quark\.cn/i.test(x)
-  );
+  const raw=document.getElementById("shareInput").value.trim();
 
-  const code=extractCode(text);
-  const title=extractTitle(text);
-
-  if(title && !document.getElementById("titleInput").value.trim()){
-    document.getElementById("titleInput").value=title;
+  if(!title){
+    showToast("请填写资料名称");
+    return;
+  }
+  if(!raw){
+    showToast("请粘贴网盘链接或完整分享内容");
+    return;
   }
 
-  let lines=[];
-  if(detected){
-    lines.push("网盘类型："+(detected==="baidu"?"百度网盘":"夸克网盘"));
-  }
-  if(link) lines.push("已识别分享链接");
-  if(code) lines.push("已识别提取码："+code);
-  if(title) lines.push("已识别文件名称："+title);
-
+  const link=extractLink(raw,type);
   if(!link){
-    lines.push("暂未识别到对应网盘链接，请确认粘贴内容或选择正确的网盘类型。");
+    showToast("没有识别到对应网盘链接，请检查网盘类型");
+    return;
   }
 
-  result.innerHTML=lines.map(escapeHTML).join("<br>");
-  result.style.display="block";
+  const editId=document.getElementById("editId").value;
+  const existing=editId
+    ?resources.find(x=>String(x.id)===String(editId))
+    :null;
+
+  const now=new Date().toISOString();
+  const item=existing?{...existing}:{
+    id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
+    createdAt:now
+  };
+
+  item.title=title;
+  item.category=document.getElementById("categoryInput").value;
+  item.description=document.getElementById("descriptionInput").value.trim();
+  item.updatedAt=now;
+
+  /* 只保存网盘链接，不再保存提取码 */
+  if(type==="baidu"){
+    item.baidu=link;
+  }else{
+    item.quark=link;
+  }
+
+  /* 清除旧版提取码和原始分享文本字段 */
+  delete item.baiduCode;
+  delete item.quarkCode;
+  delete item.baiduShareText;
+  delete item.quarkShareText;
+
+  if(editId){
+    const index=resources.findIndex(x=>String(x.id)===String(editId));
+    if(index>=0)resources[index]=item;
+  }else{
+    resources.unshift(item);
+  }
+
+  const button=document.getElementById("saveButton");
+  button.disabled=true;
+  button.textContent="正在发布……";
+
+  try{
+    await saveToGithub();
+    await loadData();
+    renderResources();
+    renderAdminList();
+    resetForm();
+    showToast("发布成功！网站已保存最新资料。");
+  }catch(error){
+    showToast(error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="添加资料并发布";
+  }
 }
 
-/* ==============================
-   生成访客复制文本
-   ============================== */
-function buildShareText(item,type){
-  const isBaidu=type==="baidu";
-  const link=isBaidu?item.baidu:item.quark;
-  const code=isBaidu?item.baiduCode:item.quarkCode;
-  const original=isBaidu
-    ?(item.baiduShareText || "")
-    :(item.quarkShareText || "");
+/* 编辑资料 */
+function editResource(id){
+  const item=resources.find(x=>String(x.id)===String(id));
+  if(!item)return;
 
-  if(!link) return "";
+  let type=item.baidu?"baidu":"quark";
+  let link=item.baidu||item.quark||"";
 
-  /*
-    如果保存的是完整分享文字，优先复制原文。
-    如果只粘贴了一个网址，则生成完整分享格式。
-  */
-  const trimmed=original.trim();
-  const isOnlyUrl=/^https?:\/\/\S+$/i.test(trimmed);
+  document.getElementById("editId").value=item.id;
+  document.getElementById("titleInput").value=item.title||"";
+  document.getElementById("categoryInput").value=item.category||"其他资料";
+  document.getElementById("descriptionInput").value=item.description||"";
+  document.getElementById("driveType").value=type;
+  document.getElementById("shareInput").value=link;
+  document.getElementById("saveButton").textContent="保存修改";
 
-  if(trimmed && !isOnlyUrl){
-    return trimmed;
-  }
-
-  const platform=isBaidu?"百度网盘":"夸克网盘";
-  let text=`通过网盘分享的文件：${item.title || "分享文件"}\n链接: ${link}`;
-
-  if(code){
-    text+=` 提取码: ${code}`;
-  }
-
-  text+=`\n--来自${platform}的分享`;
-  return text;
+  updateDriveTitle();
+  document.getElementById("resourceForm").scrollIntoView({behavior:"smooth"});
 }
 
-/* ==============================
-   可靠复制：剪贴板 API + 传统复制 + 手动兜底
-   ============================== */
+/* 删除资料 */
+async function deleteResource(id){
+  const item=resources.find(x=>String(x.id)===String(id));
+  if(!item)return;
+  if(!confirm(`确定删除「${item.title}」吗？`))return;
+
+  const old=[...resources];
+  resources=resources.filter(x=>String(x.id)!==String(id));
+
+  try{
+    await saveToGithub();
+    await loadData();
+    renderResources();
+    renderAdminList();
+    showToast("删除成功");
+  }catch(error){
+    resources=old;
+    showToast(error.message);
+  }
+}
+
+function resetForm(){
+  document.getElementById("resourceForm").reset();
+  document.getElementById("editId").value="";
+  document.getElementById("saveButton").textContent="添加资料并发布";
+  document.getElementById("linkPreview").textContent="";
+  updateDriveTitle();
+}
+
+/* =========================
+   复制链接
+   ========================= */
 async function copyShare(id,type){
   const item=resources.find(x=>String(x.id)===String(id));
   if(!item){
@@ -650,33 +719,28 @@ async function copyShare(id,type){
     return;
   }
 
-  const text=buildShareText(item,type);
-  if(!text){
-    showToast("没有找到对应网盘的分享内容");
+  const link=type==="baidu"?item.baidu:item.quark;
+  if(!link){
+    showToast("没有找到对应网盘链接");
     return;
   }
 
-  await copyToClipboard(text);
+  await copyToClipboard(link);
 }
 
 async function copyToClipboard(text){
-  /*
-    第一优先：Clipboard API。
-    必须在用户点击触发的调用链中执行。
-  */
-  if(navigator.clipboard && window.isSecureContext){
+  /* 方式一：现代剪贴板接口 */
+  if(navigator.clipboard&&window.isSecureContext){
     try{
       await navigator.clipboard.writeText(text);
-      showToast("复制成功！完整分享文本已复制");
+      showToast("复制成功，网盘链接已进入剪贴板！");
       return true;
     }catch(error){
-      /* 继续使用传统复制方式 */
+      /* 自动复制失败，继续尝试传统方式 */
     }
   }
 
-  /*
-    第二优先：传统 execCommand 复制。
-  */
+  /* 方式二：传统复制接口 */
   try{
     const textarea=document.createElement("textarea");
     textarea.value=text;
@@ -692,20 +756,17 @@ async function copyToClipboard(text){
     textarea.setSelectionRange(0,textarea.value.length);
 
     const success=document.execCommand("copy");
-    document.body.removeChild(textarea);
+    textarea.remove();
 
     if(success){
-      showToast("复制成功！完整分享文本已复制");
+      showToast("复制成功，网盘链接已进入剪贴板！");
       return true;
     }
   }catch(error){
-    /* 继续显示手动复制窗口 */
+    /* 继续进入备用窗口 */
   }
 
-  /*
-    最后兜底：弹出完整文本并自动选中。
-    不会谎报复制成功。
-  */
+  /* 方式三：浏览器拒绝自动复制时，显示可手动复制的内容 */
   showManualCopy(text);
   return false;
 }
@@ -728,235 +789,16 @@ function selectManualCopy(){
   textarea.focus();
   textarea.select();
   textarea.setSelectionRange(0,textarea.value.length);
-  showToast("全文已选中，请按 Ctrl+C 复制");
+  showToast("链接已选中，请按 Ctrl+C 复制");
 }
 
 function closeCopyModal(){
   document.getElementById("copyModal").classList.remove("show");
 }
 
-/* ==============================
-   保存资料
-   ============================== */
-async function saveResource(event){
-  event.preventDefault();
-
-  if(!githubToken){
-    showToast("请先登录管理后台");
-    return;
-  }
-
-  const title=document.getElementById("titleInput").value.trim();
-  const type=document.getElementById("driveType").value;
-  const raw=document.getElementById("pasteContent").value.trim();
-
-  if(!title){
-    showToast("请填写资料名称");
-    return;
-  }
-  if(!raw){
-    showToast("请粘贴网盘分享内容");
-    return;
-  }
-
-  const detected=detectDrive(raw);
-  if(detected && detected!==type){
-    showToast("选择的网盘类型与粘贴内容不一致，请检查");
-    return;
-  }
-
-  const links=extractLinks(raw);
-  const link=links.find(x=>
-    type==="baidu"?/pan\.baidu\.com/i.test(x):/pan\.quark\.cn/i.test(x)
-  );
-
-  if(!link){
-    showToast("没有识别到对应网盘的分享链接，请检查粘贴内容");
-    return;
-  }
-
-  const code=extractCode(raw);
-  const editId=document.getElementById("editId").value;
-  const existing=editId?resources.find(x=>String(x.id)===String(editId)):null;
-  const now=new Date().toISOString();
-
-  const item=existing?{...existing}:{
-    id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),
-    createdAt:now
-  };
-
-  item.title=title;
-  item.category=document.getElementById("categoryInput").value;
-  item.description=document.getElementById("descriptionInput").value.trim();
-  item.updatedAt=now;
-
-  if(type==="baidu"){
-    item.baidu=link;
-    item.baiduCode=code;
-    item.baiduShareText=raw;
-  }else{
-    item.quark=link;
-    item.quarkCode=code;
-    item.quarkShareText=raw;
-  }
-
-  if(editId){
-    const index=resources.findIndex(x=>String(x.id)===String(editId));
-    if(index>=0) resources[index]=item;
-  }else{
-    resources.unshift(item);
-  }
-
-  const button=document.getElementById("saveButton");
-  button.disabled=true;
-  button.textContent="正在发布……";
-
-  try{
-    await saveToGithub();
-    await loadData();
-    renderResources();
-    renderAdminList();
-    resetForm();
-    showToast("发布成功！访客刷新页面即可看到最新资料。");
-  }catch(error){
-    showToast(error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="添加资料并发布";
-  }
-}
-
-/* ==============================
-   写入 GitHub data.json
-   ============================== */
-async function saveToGithub(){
-  const content=JSON.stringify(resources,null,2);
-  const bytes=new TextEncoder().encode(content);
-
-  let binary="";
-  bytes.forEach(byte=>binary+=String.fromCharCode(byte));
-  const encoded=btoa(binary);
-
-  /* 每次写入前重新读取 SHA */
-  let latestSha=null;
-
-  const readResponse=await fetch(
-    `${API_BASE}/contents/${CONFIG.dataPath}?ref=${CONFIG.branch}&_=${Date.now()}`,
-    {headers:githubHeaders(),cache:"no-store"}
-  );
-
-  if(readResponse.ok){
-    const latest=await readResponse.json();
-    latestSha=latest.sha;
-  }else if(readResponse.status!==404){
-    const err=await readResponse.json().catch(()=>({}));
-    throw new Error(err.message || "无法读取 data.json");
-  }
-
-  const body={
-    message:"Update cloud drive resource library",
-    content:encoded,
-    branch:CONFIG.branch
-  };
-
-  if(latestSha) body.sha=latestSha;
-
-  const response=await fetch(`${API_BASE}/contents/${CONFIG.dataPath}`,{
-    method:"PUT",
-    headers:{
-      ...githubHeaders(),
-      "Content-Type":"application/json"
-    },
-    body:JSON.stringify(body)
-  });
-
-  if(!response.ok){
-    const err=await response.json().catch(()=>({}));
-    if(response.status===409 || response.status===422){
-      throw new Error("资料可能刚被其他人修改，请刷新资料后再试一次。");
-    }
-    throw new Error(err.message || `发布失败：${response.status}`);
-  }
-}
-
-/* ==============================
-   编辑资料
-   ============================== */
-function editResource(id){
-  const item=resources.find(x=>String(x.id)===String(id));
-  if(!item) return;
-
-  const baidu=!!item.baidu;
-  const quark=!!item.quark;
-
-  let type="baidu";
-  let raw=item.baiduShareText || "";
-
-  if(!baidu && quark){
-    type="quark";
-    raw=item.quarkShareText || "";
-  }
-
-  if(baidu && !quark){
-    type="baidu";
-    raw=item.baiduShareText || item.baidu || "";
-  }
-
-  if(quark && !baidu){
-    type="quark";
-    raw=item.quarkShareText || item.quark || "";
-  }
-
-  document.getElementById("editId").value=item.id;
-  document.getElementById("titleInput").value=item.title || "";
-  document.getElementById("categoryInput").value=item.category || "其他资料";
-  document.getElementById("descriptionInput").value=item.description || "";
-  document.getElementById("driveType").value=type;
-  document.getElementById("pasteContent").value=raw;
-  document.getElementById("saveButton").textContent="保存修改";
-
-  updateDriveHint();
-  parseShareText();
-
-  document.getElementById("resourceForm").scrollIntoView({behavior:"smooth"});
-}
-
-/* ==============================
-   删除资料
-   ============================== */
-async function deleteResource(id){
-  const item=resources.find(x=>String(x.id)===String(id));
-  if(!item) return;
-
-  if(!confirm(`确定删除「${item.title}」吗？`)) return;
-
-  const oldResources=[...resources];
-  resources=resources.filter(x=>String(x.id)!==String(id));
-
-  try{
-    await saveToGithub();
-    await loadData();
-    renderResources();
-    renderAdminList();
-    showToast("删除成功");
-  }catch(error){
-    resources=oldResources;
-    showToast(error.message);
-  }
-}
-
-/* 清空表单 */
-function resetForm(){
-  document.getElementById("resourceForm").reset();
-  document.getElementById("editId").value="";
-  document.getElementById("saveButton").textContent="添加资料并发布";
-  document.getElementById("detectResult").style.display="none";
-  updateDriveHint();
-}
-
-/* ==============================
-   前台分类和资料展示
-   ============================== */
+/* =========================
+   前台分类与资料展示
+   ========================= */
 const DEFAULT_CATEGORIES=[
   "全部资料","AI 工具","自媒体运营","短视频","办公效率",
   "设计素材","学习教程","影视资源","软件资源","电子书","其他资料"
@@ -968,7 +810,7 @@ function renderCategories(){
   const extra=[...new Set(resources.map(x=>x.category).filter(Boolean))];
 
   extra.forEach(x=>{
-    if(!categories.includes(x)) categories.push(x);
+    if(!categories.includes(x))categories.push(x);
   });
 
   box.innerHTML=categories.map(category=>`
@@ -990,14 +832,12 @@ function renderResources(){
   const keyword=document.getElementById("searchInput").value.trim().toLowerCase();
 
   const list=resources.filter(item=>{
-    const matchesCategory=
-      selectedCategory==="全部资料" || item.category===selectedCategory;
-
+    const categoryMatch=
+      selectedCategory==="全部资料"||item.category===selectedCategory;
     const text=[
       item.title,item.description,item.category
     ].join(" ").toLowerCase();
-
-    return matchesCategory && text.includes(keyword);
+    return categoryMatch&&text.includes(keyword);
   });
 
   document.getElementById("resourceCount").textContent=`共 ${list.length} 条资料`;
@@ -1020,7 +860,7 @@ function renderResources(){
       buttons.push(`
         <button class="secondary"
           onclick="copyShare('${escapeHTML(item.id)}','baidu')">
-          复制百度网盘分享
+          复制百度网盘链接
         </button>`);
     }
 
@@ -1028,7 +868,7 @@ function renderResources(){
       buttons.push(`
         <button class="primary"
           onclick="copyShare('${escapeHTML(item.id)}','quark')">
-          复制夸克网盘分享
+          复制夸克网盘链接
         </button>`);
     }
 
@@ -1036,7 +876,7 @@ function renderResources(){
       <article class="resource">
         <div class="resource-top">
           <div><h3>${escapeHTML(item.title)}</h3></div>
-          <span class="tag">${escapeHTML(item.category || "其他资料")}</span>
+          <span class="tag">${escapeHTML(item.category||"其他资料")}</span>
         </div>
         ${item.description
           ?`<div class="description">${escapeHTML(item.description)}</div>`
@@ -1046,9 +886,7 @@ function renderResources(){
   }).join("");
 }
 
-/* ==============================
-   后台已发布列表
-   ============================== */
+/* 后台资料列表 */
 function renderAdminList(){
   const box=document.getElementById("adminList");
   document.getElementById("adminCount").textContent=`${resources.length} 条`;
@@ -1062,7 +900,7 @@ function renderAdminList(){
     <div class="admin-item">
       <div>
         <div class="admin-item-title">${escapeHTML(item.title)}</div>
-        <div class="muted">${escapeHTML(item.category || "其他资料")}</div>
+        <div class="muted">${escapeHTML(item.category||"其他资料")}</div>
       </div>
       <div class="admin-item-actions">
         <button class="secondary small" onclick="editResource('${escapeHTML(item.id)}')">编辑</button>
@@ -1072,7 +910,7 @@ function renderAdminList(){
   `).join("");
 }
 
-/* 页面初始化 */
+/* 首次打开网页立即加载已有资料 */
 async function init(){
   try{
     await loadData();
@@ -1088,7 +926,6 @@ async function init(){
 }
 
 init();
-updateDriveHint();
 </script>
 </body>
 </html>
