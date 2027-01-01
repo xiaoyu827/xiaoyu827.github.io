@@ -1,8 +1,16 @@
 {
-  "categories": [
-    "AI 工具"
-  ],
+  "categories": [],
   "resources": [
+    {
+      "id": "270e02c3-3a9b-4970-9313-9a027b2913bf",
+      "title": "1",
+      "category": "其他资料",
+      "description": "",
+      "baidu": "https://pan.baidu.com/s/1AZkxdycBmVFFAk_-9vT8-Q?pwd=8888",
+      "quark": "",
+      "createdAt": "2027-01-01T10:52:49.700Z",
+      "updatedAt": "2027-01-01T11:05:33.331Z"
+    },
     {
       "id": "7e04f1ae-71eb-4958-9951-34b2db709fe3",
       "title": "····",
