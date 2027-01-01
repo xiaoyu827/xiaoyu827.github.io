@@ -1,94 +1,744 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>微信举报系统</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #181818;
-            font-family: 'Arial', sans-serif;
-            overflow: hidden;
-        }
-
-        /* 外部渐变边框容器 */
-        .border-container {
-            position: relative;
-            width: 420px;
-            height: 420px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #ff3d7f, #06d7ff, #ff3d7f);
-            border-radius: 10px;
-            padding: 2px;
-        }
-
-        /* 内部容器，内容保持不动 */
-        .container {
-            width: 100%;
-            height: 100%;
-            background-color: #1e1e1e;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            border-radius: 8px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
-            text-align: center;
-            position: relative;
-        }
-
-        /* 标题样式 */
-        .container h1 {
-            color: #fff;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        /* 描述文本 */
-        .container p {
-            color: #aaa;
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
-
-        /* 登录按钮 */
-        .login-btn {
-            padding: 10px 30px;
-            background-color: #fff;
-            color: #000;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-        }
-
-        /* 按钮悬停效果 */
-        .login-btn:hover {
-            background-color: #eaeaea;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f4">
+<title>拾集资料库</title>
+<style>
+:root{--bg:#f6f7f3;--paper:#fff;--ink:#202820;--muted:#788078;--line:#e8ece5;--green:#2e754e;--green2:#eaf4ed;--blue:#316bb8;--blue2:#edf3fc;--shadow:0 14px 40px rgba(34,54,37,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:34px 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:44px;height:44px;border-radius:14px;background:#e7f0e8;color:var(--green);display:grid;place-items:center;font-size:21px;font-weight:800}
+.brand h1{font-size:23px;letter-spacing:1px;margin:0 0 4px}
+.brand p{margin:0;color:var(--muted);font-size:12px;letter-spacing:.5px}
+.admin-open{border:1px solid #dfe6dd;background:#fff;color:#445348;padding:10px 16px;border-radius:12px;font-size:13px}
+.hero{margin:0 0 22px}
+.hero h2{font-size:28px;line-height:1.3;margin:0 0 8px;letter-spacing:.3px}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;margin:25px 0 15px}
+.search,.sort,.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;outline:none;color:var(--ink)}
+.search:focus,.sort:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#9bbca3;box-shadow:0 0 0 3px rgba(65,135,82,.09)}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.cat{border:1px solid var(--line);background:#fff;color:#647065;padding:8px 14px;border-radius:999px;font-size:12px}
+.cat.active{background:#e8f1e9;border-color:#d5e5d7;color:#276745}
+.list{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.resource{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:19px 22px;border-bottom:1px solid var(--line)}
+.resource:last-child{border-bottom:0}
+.info{min-width:0}
+.name-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.resource h3{font-size:15px;margin:0;font-weight:700}
+.tag{font-size:11px;color:#477453;background:#eef5ef;padding:4px 8px;border-radius:6px}
+.desc{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.actions{display:flex;gap:8px;white-space:nowrap}
+.copy{border:0;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:650}
+.copy.baidu{background:var(--blue2);color:var(--blue)}
+.copy.quark{background:var(--green2);color:var(--green)}
+.empty{padding:55px 20px;text-align:center;color:var(--muted);font-size:14px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#929a91;font-size:11px;padding:18px 5px}
+.foot button{border:0;background:transparent;color:#7d887d;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.count{font-size:12px;color:var(--muted);margin:0 0 10px 3px}
+.overlay{position:fixed;inset:0;background:rgba(22,31,24,.46);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.overlay.show{display:flex}
+.dialog{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:20px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.2)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.dialog h2{font-size:21px;margin:0}
+.close{border:0;background:#f1f3ef;width:34px;height:34px;border-radius:10px;font-size:19px;color:#576157}
+.hint{font-size:12px;line-height:1.65;color:var(--muted);margin:8px 0 18px}
+.token-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:15px}
+.token-row input{min-width:0}
+.primary,.secondary,.danger{border:0;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:650}
+.primary{background:var(--green);color:white}
+.secondary{background:#eef2ed;color:#405344}
+.danger{background:#fff0ef;color:#b34b42}
+.status{font-size:12px;color:var(--muted);margin:8px 0 14px;min-height:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:#58645a;font-weight:650}
+.field input,.field select,.field textarea{padding:11px 12px;font-size:13px}
+.field textarea{min-height:68px;resize:vertical}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.admin-list{margin-top:23px;border-top:1px solid var(--line);padding-top:16px}
+.admin-list h3{margin:0 0 10px;font-size:14px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px}
+.admin-item strong{font-size:13px}
+.admin-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.admin-actions{display:flex;gap:6px;flex-shrink:0}
+.admin-actions button{font-size:11px;padding:7px 10px;border-radius:8px;border:0}
+.subtle{color:var(--muted);font-size:11px;line-height:1.6;margin-top:12px}
+.hidden{display:none!important}
+@media(max-width:680px){
+.wrap{padding:22px 14px 42px}
+.top{margin-bottom:25px}
+.brand h1{font-size:20px}
+.hero h2{font-size:24px}
+.tools{grid-template-columns:1fr}
+.resource{grid-template-columns:1fr;gap:13px;padding:17px}
+.actions{display:grid;grid-template-columns:1fr 1fr}
+.copy{padding:11px}
+.foot{align-items:flex-start}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.dialog{padding:19px}
+.admin-item{align-items:flex-start}
+.token-row{grid-template-columns:1fr}
+.token-row button{width:100%}
+}
+</style>
 </head>
 <body>
-    <div class="border-container">
-        <div class="container">
-            <h1>微信举报系统</h1>
-            <p>网页端举报平台</p>
-            <button class="login-btn" onclick="redirectToLoginPage()">登陆</button>
-        </div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">拾</div>
+      <div><h1>拾集资料库</h1><p>把好用的资料，认真收集起来</p></div>
     </div>
-     <script>
-        function redirectToLoginPage() {
-            window.location.href = "page2.html";
-        }
-    </script>
+    <button class="admin-open" id="openAdmin">管理入口　↗</button>
+  </header>
+
+  <section class="hero">
+    <h2>发现值得收藏的实用资料</h2>
+    <p>按分类浏览，找到需要的资源，一键复制网盘链接。</p>
+  </section>
+
+  <div class="tools">
+    <input class="search" id="search" placeholder="搜索资料名称或简介……" aria-label="搜索资料">
+    <select class="sort" id="sort" aria-label="排序">
+      <option value="new">最新添加</option>
+      <option value="az">名称 A-Z</option>
+      <option value="za">名称 Z-A</option>
+    </select>
+  </div>
+
+  <nav class="categories" id="categories"></nav>
+  <div class="count" id="count">正在加载资料……</div>
+  <section class="list" id="list"><div class="empty">正在加载资料……</div></section>
+  <footer class="foot">
+    <span>资料持续整理中 · 拾集资料库</span>
+    <button id="refresh">刷新资料</button>
+  </footer>
+</div>
+
+<div class="overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="dialog">
+    <div class="dialog-head">
+      <h2 id="adminTitle">资料管理</h2>
+      <button class="close" id="closeAdmin" aria-label="关闭">×</button>
+    </div>
+
+    <p class="hint">管理员使用 GitHub Token 连接仓库。Token 只保存在当前页面内存中，关闭或刷新页面后需要重新输入，不会写入网页文件。</p>
+
+    <div class="token-row">
+      <input class="field-input search" id="token" type="password" autocomplete="off" placeholder="粘贴 GitHub Fine-grained Token">
+      <button class="primary" id="connect">连接管理权限</button>
+    </div>
+
+    <div class="status" id="status">尚未连接管理权限。</div>
+
+    <div id="manager" class="hidden">
+      <form id="resourceForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="title">资料名称 *</label>
+            <input id="title" required maxlength="100" placeholder="例如：短视频选题与脚本模板">
+          </div>
+
+          <div class="field">
+            <label for="category">资料分类（会自动推荐，可手动修改）</label>
+            <select id="category">
+              <option>AI 工具</option>
+              <option>自媒体运营</option>
+              <option>办公效率</option>
+              <option>设计素材</option>
+              <option>学习成长</option>
+              <option>其他资料</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="description">资料简介</label>
+            <input id="description" maxlength="160" placeholder="简单介绍这份资料">
+          </div>
+
+          <div class="field full">
+            <label for="baidu">百度网盘分享链接</label>
+            <input id="baidu" type="url" placeholder="https://pan.baidu.com/s/……">
+          </div>
+
+          <div class="field">
+            <label for="baiduCode">百度网盘提取码（选填）</label>
+            <input id="baiduCode" maxlength="30" placeholder="例如：1234">
+          </div>
+
+          <div class="field">
+            <label for="quark">夸克网盘分享链接</label>
+            <input id="quark" type="url" placeholder="https://pan.quark.cn/s/……">
+          </div>
+
+          <div class="field">
+            <label for="quarkCode">夸克网盘提取码（选填）</label>
+            <input id="quarkCode" maxlength="30" placeholder="如有提取码请填写">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary" type="submit" id="saveBtn">添加资料并发布</button>
+          <button class="secondary hidden" type="button" id="cancelEdit">取消编辑</button>
+        </div>
+      </form>
+
+      <div class="admin-list">
+        <h3>已发布资料</h3>
+        <div id="adminItems"></div>
+      </div>
+
+      <p class="subtle">保存会向当前 GitHub 仓库提交一次 data.json 更新。GitHub Pages 完成自动部署后，所有访客刷新页面即可看到最新资料。</p>
+    </div>
+
+    <p class="subtle">Token 创建时请选择本网站所在的仓库，并只授予 Repository permissions → Contents → Read and write。不要把 Token 发给别人，也不要写进 HTML 代码。</p>
+  </div>
+</div>
+
+<script>
+/*
+默认自动识别 GitHub Pages 仓库：
+
+https://用户名.github.io/
+对应 用户名/用户名.github.io
+
+https://用户名.github.io/仓库名/
+对应 用户名/仓库名
+
+如果使用自定义域名，或 Pages 从 docs 文件夹发布，
+请修改下面 CONFIG。
+*/
+const CONFIG = {
+  owner: "",       // 自定义域名时填写 GitHub 用户名或组织名
+  repo: "",        // 自定义域名时填写仓库名
+  branch: "main",  // 如默认分支不是 main，请修改
+  dataPath: "data.json" // Pages 从 docs 发布时改为 "docs/data.json"
+};
+
+const $ = (id) => document.getElementById(id);
+const host = location.hostname.toLowerCase();
+const pathParts = location.pathname.split("/").filter(Boolean);
+const isGithubPages = host.endsWith(".github.io");
+const detectedOwner = isGithubPages ? host.split(".")[0] : "";
+const detectedRepo = isGithubPages
+  ? (pathParts.length && pathParts[0] !== "index.html" ? pathParts[0] : `${detectedOwner}.github.io`)
+  : "";
+
+const OWNER = CONFIG.owner || detectedOwner;
+const REPO = CONFIG.repo || detectedRepo;
+const BRANCH = CONFIG.branch || "main";
+const DATA_PATH = CONFIG.dataPath || "data.json";
+
+const API_FILE = `https://api.github.com/repos/${encodeURIComponent(OWNER)}/${encodeURIComponent(REPO)}/contents/${DATA_PATH.split("/").map(encodeURIComponent).join("/")}`;
+
+let resources = [];
+let activeCategory = "全部资料";
+let githubToken = "";
+let editingId = null;
+let manuallyChangedCategory = false;
+
+const defaultCategories = ["AI 工具","自媒体运营","办公效率","设计素材","学习成长","其他资料"];
+
+function escapeHtml(value="") {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function makeId() {
+  return crypto.randomUUID
+    ? crypto.randomUUID()
+    : `r${Date.now()}${Math.random().toString(16).slice(2)}`;
+}
+
+function guessCategory(text) {
+  const s = String(text || "").toLowerCase();
+
+  if (/(chatgpt|gpt|ai|人工智能|提示词|大模型|智能体|文生图|ai绘画)/i.test(s)) return "AI 工具";
+  if (/(抖音|短视频|视频号|小红书|公众号|自媒体|选题|脚本|直播|运营|涨粉)/i.test(s)) return "自媒体运营";
+  if (/(excel|word|ppt|powerpoint|office|表格|办公|简历模板|文档)/i.test(s)) return "办公效率";
+  if (/(psd|photoshop|设计|海报|字体|图标|素材|画册|插画|封面)/i.test(s)) return "设计素材";
+  if (/(书单|读书|学习|课程|考试|成长|知识|笔记)/i.test(s)) return "学习成长";
+
+  return "其他资料";
+}
+
+function getCategories() {
+  return [
+    "全部资料",
+    ...new Set([...defaultCategories, ...resources.map(x => x.category).filter(Boolean)])
+  ];
+}
+
+function renderCategories() {
+  $("categories").innerHTML = getCategories().map(c =>
+    `<button class="cat ${c === activeCategory ? "active" : ""}" data-category="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+  ).join("");
+
+  $("categories").querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      activeCategory = b.dataset.category;
+      render();
+    });
+  });
+}
+
+function visibleResources() {
+  const q = $("search").value.trim().toLowerCase();
+
+  let list = resources.filter(x =>
+    (activeCategory === "全部资料" || x.category === activeCategory) &&
+    (!q || `${x.title || ""} ${x.description || ""} ${x.category || ""}`.toLowerCase().includes(q))
+  );
+
+  const sort = $("sort").value;
+
+  if (sort === "az") {
+    list.sort((a,b) => (a.title || "").localeCompare(b.title || "", "zh-CN"));
+  } else if (sort === "za") {
+    list.sort((a,b) => (b.title || "").localeCompare(a.title || "", "zh-CN"));
+  } else {
+    list.sort((a,b) => (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || ""));
+  }
+
+  return list;
+}
+
+function render() {
+  renderCategories();
+
+  const list = visibleResources();
+  $("count").textContent = `共 ${list.length} 份资料`;
+
+  if (!list.length) {
+    $("list").innerHTML = `<div class="empty">${resources.length
+      ? "没有找到匹配的资料，试试其他关键词或分类。"
+      : "资料正在整理中，敬请期待。"
+    }</div>`;
+    return;
+  }
+
+  $("list").innerHTML = list.map(x => {
+    const baidu = x.baidu
+      ? `<button class="copy baidu" data-copy="baidu" data-id="${escapeHtml(x.id)}">百度网盘</button>`
+      : "";
+
+    const quark = x.quark
+      ? `<button class="copy quark" data-copy="quark" data-id="${escapeHtml(x.id)}">夸克网盘</button>`
+      : "";
+
+    return `
+      <article class="resource">
+        <div class="info">
+          <div class="name-line">
+            <h3>${escapeHtml(x.title)}</h3>
+            <span class="tag">${escapeHtml(x.category || "其他资料")}</span>
+          </div>
+          <p class="desc">${escapeHtml(x.description || "暂无简介")}</p>
+        </div>
+        <div class="actions">${baidu}${quark}</div>
+      </article>
+    `;
+  }).join("");
+
+  $("list").querySelectorAll("[data-copy]").forEach(b => {
+    b.addEventListener("click", () => copyResource(b.dataset.id, b.dataset.copy));
+  });
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch(e) {
+    const t = document.createElement("textarea");
+    t.value = text;
+    t.style.position = "fixed";
+    t.style.opacity = "0";
+    document.body.appendChild(t);
+    t.select();
+    const ok = document.execCommand("copy");
+    t.remove();
+    return ok;
+  }
+}
+
+async function copyResource(id, kind) {
+  const x = resources.find(v => String(v.id) === String(id));
+  if (!x) return;
+
+  const url = x[kind];
+  const code = x[kind + "Code"];
+  if (!url) return;
+
+  const text = code ? `${url}\n提取码：${code}` : url;
+  const ok = await copyText(text);
+
+  const b = document.querySelector(`[data-copy="${kind}"][data-id="${CSS.escape(String(id))}"]`);
+  if (b) {
+    const old = b.textContent;
+    b.textContent = ok ? "已复制" : "复制失败";
+    setTimeout(() => b.textContent = old, 1300);
+  }
+}
+
+function decodeBase64Utf8(str) {
+  const bin = atob(str.replace(/\n/g, ""));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+
+  return btoa(binary);
+}
+
+async function apiRequest(url, options = {}) {
+  const headers = {
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    ...(options.headers || {})
+  };
+
+  if (githubToken) {
+    headers.Authorization = `Bearer ${githubToken}`;
+  }
+
+  const res = await fetch(url, {...options, headers});
+  const body = await res.json().catch(() => ({}));
+
+  if (!res.ok) {
+    const msg = body.message || `GitHub API 请求失败（${res.status}）`;
+    throw new Error(msg);
+  }
+
+  return body;
+}
+
+async function getRepoData() {
+  const data = await apiRequest(`${API_FILE}?ref=${encodeURIComponent(BRANCH)}`);
+
+  return {
+    sha: data.sha,
+    items: JSON.parse(decodeBase64Utf8(data.content || ""))
+  };
+}
+
+async function loadPublicData() {
+  try {
+    const url = new URL("data.json", location.href);
+    url.searchParams.set("v", Date.now());
+
+    const res = await fetch(url, {cache: "no-store"});
+
+    if (res.ok) {
+      const value = await res.json();
+      resources = Array.isArray(value) ? value : [];
+    } else {
+      resources = [];
+    }
+  } catch(e) {
+    resources = [];
+  }
+
+  render();
+}
+
+function setStatus(msg, isError = false) {
+  $("status").textContent = msg;
+  $("status").style.color = isError ? "#b34b42" : "#718071";
+}
+
+function openAdmin() {
+  $("adminModal").classList.add("show");
+  $("token").focus();
+}
+
+function closeAdmin() {
+  $("adminModal").classList.remove("show");
+}
+
+async function connectAdmin() {
+  if (!OWNER || !REPO) {
+    setStatus("无法识别仓库。请在代码顶部 CONFIG 中填写 owner 和 repo。", true);
+    return;
+  }
+
+  const token = $("token").value.trim();
+
+  if (!token) {
+    setStatus("请先粘贴 GitHub Token。", true);
+    return;
+  }
+
+  githubToken = token;
+  $("connect").disabled = true;
+  $("connect").textContent = "连接中…";
+  setStatus(`正在连接 ${OWNER}/${REPO} …`);
+
+  try {
+    let current;
+
+    try {
+      current = await getRepoData();
+      resources = Array.isArray(current.items) ? current.items : [];
+    } catch(e) {
+      if (String(e.message).includes("Not Found")) {
+        resources = [];
+      } else {
+        throw e;
+      }
+    }
+
+    $("manager").classList.remove("hidden");
+    render();
+    renderAdminItems();
+
+    setStatus("连接成功，可以添加和管理资料。仓库：" + OWNER + "/" + REPO);
+  } catch(e) {
+    githubToken = "";
+    setStatus("连接失败：" + e.message + "。请检查 Token、仓库名、分支和 Contents 写入权限。", true);
+  } finally {
+    $("connect").disabled = false;
+    $("connect").textContent = "连接管理权限";
+  }
+}
+
+async function saveToGithub() {
+  if (!githubToken) {
+    throw new Error("管理权限已失效，请重新连接。");
+  }
+
+  let sha = null;
+
+  try {
+    const current = await getRepoData();
+    sha = current.sha;
+  } catch(e) {
+    if (!String(e.message).includes("Not Found")) {
+      throw e;
+    }
+  }
+
+  const content = JSON.stringify(resources, null, 2) + "\n";
+
+  const body = {
+    message: "Update resource library data",
+    content: encodeBase64Utf8(content),
+    branch: BRANCH
+  };
+
+  if (sha) {
+    body.sha = sha;
+  }
+
+  await apiRequest(API_FILE, {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body)
+  });
+}
+
+function clearForm() {
+  editingId = null;
+  $("resourceForm").reset();
+  manuallyChangedCategory = false;
+  $("saveBtn").textContent = "添加资料并发布";
+  $("cancelEdit").classList.add("hidden");
+}
+
+function editResource(id) {
+  const x = resources.find(v => String(v.id) === String(id));
+  if (!x) return;
+
+  editingId = x.id;
+  $("title").value = x.title || "";
+  $("category").value = x.category || "其他资料";
+  $("description").value = x.description || "";
+  $("baidu").value = x.baidu || "";
+  $("baiduCode").value = x.baiduCode || "";
+  $("quark").value = x.quark || "";
+  $("quarkCode").value = x.quarkCode || "";
+
+  manuallyChangedCategory = true;
+  $("saveBtn").textContent = "保存修改并发布";
+  $("cancelEdit").classList.remove("hidden");
+  $("title").focus();
+}
+
+function renderAdminItems() {
+  if (!resources.length) {
+    $("adminItems").innerHTML = '<div class="subtle">还没有资料，使用上方表单添加第一份资料。</div>';
+    return;
+  }
+
+  $("adminItems").innerHTML = resources.map(x => `
+    <div class="admin-item">
+      <div>
+        <strong>${escapeHtml(x.title)}</strong>
+        <small>${escapeHtml(x.category || "其他资料")}</small>
+      </div>
+      <div class="admin-actions">
+        <button class="secondary" data-edit="${escapeHtml(x.id)}">编辑</button>
+        <button class="danger" data-delete="${escapeHtml(x.id)}">删除</button>
+      </div>
+    </div>
+  `).join("");
+
+  $("adminItems").querySelectorAll("[data-edit]").forEach(b => {
+    b.addEventListener("click", () => editResource(b.dataset.edit));
+  });
+
+  $("adminItems").querySelectorAll("[data-delete]").forEach(b => {
+    b.addEventListener("click", () => deleteResource(b.dataset.delete));
+  });
+}
+
+async function deleteResource(id) {
+  const x = resources.find(v => String(v.id) === String(id));
+
+  if (!x || !confirm(`确定删除「${x.title}」吗？`)) return;
+
+  const old = resources;
+  resources = resources.filter(v => String(v.id) !== String(id));
+
+  try {
+    setStatus("正在保存删除操作…");
+    await saveToGithub();
+    render();
+    renderAdminItems();
+    clearForm();
+    setStatus("删除成功。GitHub Pages 部署完成后，访客页面会同步更新。");
+  } catch(e) {
+    resources = old;
+    render();
+    renderAdminItems();
+    setStatus("删除失败：" + e.message, true);
+  }
+}
+
+$("openAdmin").addEventListener("click", openAdmin);
+$("closeAdmin").addEventListener("click", closeAdmin);
+
+$("adminModal").addEventListener("click", e => {
+  if (e.target === $("adminModal")) closeAdmin();
+});
+
+$("connect").addEventListener("click", connectAdmin);
+$("refresh").addEventListener("click", loadPublicData);
+$("search").addEventListener("input", render);
+$("sort").addEventListener("change", render);
+
+$("category").addEventListener("change", () => {
+  manuallyChangedCategory = true;
+});
+
+$("title").addEventListener("input", () => {
+  if (!manuallyChangedCategory) {
+    $("category").value = guessCategory($("title").value + " " + $("description").value);
+  }
+});
+
+$("description").addEventListener("input", () => {
+  if (!manuallyChangedCategory) {
+    $("category").value = guessCategory($("title").value + " " + $("description").value);
+  }
+});
+
+$("cancelEdit").addEventListener("click", clearForm);
+
+$("resourceForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!githubToken) {
+    setStatus("请先连接管理权限。", true);
+    return;
+  }
+
+  const title = $("title").value.trim();
+  const baidu = $("baidu").value.trim();
+  const quark = $("quark").value.trim();
+
+  if (!title) {
+    setStatus("请填写资料名称。", true);
+    return;
+  }
+
+  if (!baidu && !quark) {
+    setStatus("百度网盘和夸克网盘至少填写一个链接。", true);
+    return;
+  }
+
+  const now = new Date().toISOString();
+  const previous = editingId
+    ? resources.find(x => String(x.id) === String(editingId))
+    : null;
+
+  const item = {
+    id: editingId || makeId(),
+    title,
+    category: $("category").value,
+    description: $("description").value.trim(),
+    baidu,
+    baiduCode: $("baiduCode").value.trim(),
+    quark,
+    quarkCode: $("quarkCode").value.trim(),
+    createdAt: previous?.createdAt || now,
+    updatedAt: now
+  };
+
+  const old = resources;
+
+  if (editingId) {
+    resources = resources.map(x =>
+      String(x.id) === String(editingId) ? item : x
+    );
+  } else {
+    resources = [item, ...resources];
+  }
+
+  $("saveBtn").disabled = true;
+  $("saveBtn").textContent = "正在发布…";
+  setStatus("正在把资料写入 GitHub 仓库…");
+
+  try {
+    await saveToGithub();
+    render();
+    renderAdminItems();
+    clearForm();
+    setStatus("保存成功！GitHub 已收到更新。Pages 自动部署完成后，所有访客刷新即可看到新资料。");
+  } catch(err) {
+    resources = old;
+    render();
+    renderAdminItems();
+    setStatus("保存失败：" + err.message + "。请检查网络、Token 权限和仓库分支。", true);
+  } finally {
+    $("saveBtn").disabled = false;
+    $("saveBtn").textContent = editingId ? "保存修改并发布" : "添加资料并发布";
+  }
+});
+
+loadPublicData();
+</script>
 </body>
 </html>
