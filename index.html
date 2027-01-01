@@ -45,16 +45,49 @@ input:focus,textarea:focus,select:focus{border-color:#aab3ff;box-shadow:0 0 0 3p
 .resource-desc{font-size:13px;line-height:1.8;color:#818ba0;white-space:pre-wrap;word-break:break-word;min-height:22px}
 .resource-meta{margin:15px 0 12px}
 .tag{display:inline-block;font-size:11px;color:#6976d8;background:#f0f1ff;border-radius:6px;padding:5px 9px}
-.card-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:0;border-radius:9px;padding:10px 15px;font-size:13px;font-weight:650;transition:.15s}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn-primary{background:var(--primary);color:white}
-.btn-primary:hover{background:#4657d6}
-.btn-light{background:#f1f3f8;color:#596276}
-.btn-light:hover{background:#e9ecf5}
-.btn-danger{background:#fff0f1;color:var(--red)}
-.btn-danger:hover{background:#ffe4e6}
-.copy-btn{flex:1;min-width:100px}
+.card-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+}
+.drive-btn{
+  width:100%;
+  min-width:0;
+  height:48px;
+  border:1px solid #dce4ff;
+  border-radius:10px;
+  background:#edf2ff;
+  color:#2864d7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:8px 5px;
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.drive-btn:not(:disabled):hover{
+  background:#dfe8ff;
+  border-color:#9db7ff;
+  transform:translateY(-1px);
+}
+.drive-btn:disabled{
+  background:#f0f1f5;
+  border-color:#e5e6ec;
+  color:#a4a9b7;
+  cursor:not-allowed;
+  opacity:1;
+}
+.drive-icon{
+  width:25px;
+  height:25px;
+  flex:0 0 25px;
+  display:block;
+}
+.drive-btn span{overflow:hidden;text-overflow:ellipsis}
 .empty{grid-column:1/-1;background:#fff;border:1px dashed #dfe3ed;border-radius:14px;text-align:center;padding:65px 15px;color:var(--muted);font-size:14px}
 .loading{text-align:center;color:var(--muted);padding:55px}
 .footer{text-align:center;color:#a2a9b7;font-size:12px;padding:35px 0}
@@ -97,18 +130,28 @@ textarea{min-height:90px;resize:vertical;line-height:1.6}
 .admin-top small{color:var(--muted)}
 .hidden{display:none!important}
 .section-note{font-size:12px;color:var(--muted);line-height:1.7;margin:-8px 0 15px}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-size:13px;font-weight:650;transition:.15s}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:#4657d6}
+.btn-light{background:#f1f3f8;color:#596276}
+.btn-light:hover{background:#e9ecf5}
+.btn-danger{background:#fff0f1;color:var(--red)}
+.btn-danger:hover{background:#ffe4e6}
 @media(max-width:850px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
- .topbar{height:60px}.topbar-inner{padding:0 14px}.brand{font-size:17px}.brand-mark{width:29px;height:29px}
- .top-actions{gap:12px}.admin-link{padding:7px 10px}
- .container{padding:25px 14px 45px}
- .hero{padding:22px 19px}.hero h1{font-size:23px}
- .resource-grid{grid-template-columns:1fr}
- .modal{padding:17px;margin:5px auto}
- .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
- .manager-item{align-items:flex-start;flex-direction:column}
- .manager-actions{width:100%}.manager-actions button{flex:1}
- .admin-section{padding:15px}
+  .topbar{height:60px}.topbar-inner{padding:0 14px}.brand{font-size:17px}.brand-mark{width:29px;height:29px}
+  .top-actions{gap:12px}.admin-link{padding:7px 10px}
+  .container{padding:25px 14px 45px}
+  .hero{padding:22px 19px}.hero h1{font-size:23px}
+  .resource-grid{grid-template-columns:1fr}
+  .modal{padding:17px;margin:5px auto}
+  .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+  .manager-item{align-items:flex-start;flex-direction:column}
+  .manager-actions{width:100%}.manager-actions button{flex:1}
+  .admin-section{padding:15px}
+  .drive-btn{height:46px;font-size:12px;gap:6px}
+  .drive-icon{width:23px;height:23px;flex-basis:23px}
 }
 </style>
 </head>
@@ -256,15 +299,18 @@ function escapeHTML(value){
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
 }
+
 function makeId(){
   return "r_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,9);
 }
+
 function setStatus(id,message,type="info"){
   const el=$(id);
   if(!el)return;
   el.textContent=message||"";
   el.className="status "+type;
 }
+
 function setBusy(value){
   busy=value;
   ["saveResourceBtn","addCategoryBtn","reloadAdminBtn","logoutBtn"].forEach(id=>{
@@ -301,6 +347,7 @@ function normalizeData(raw){
   });
   return {categories,resources};
 }
+
 function stableData(data){
   return {
     categories:[...data.categories],
@@ -310,9 +357,11 @@ function stableData(data){
     }))
   };
 }
+
 function getDataUrl(){
   return `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.dataPath}`;
 }
+
 function headers(token){
   return {
     "Authorization":"Bearer "+token,
@@ -320,11 +369,13 @@ function headers(token){
     "X-GitHub-Api-Version":"2022-11-28"
   };
 }
+
 function decodeBase64UTF8(base64){
   const binary=atob(base64.replace(/\s/g,""));
   const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
   return new TextDecoder("utf-8").decode(bytes);
 }
+
 function encodeBase64UTF8(text){
   const bytes=new TextEncoder().encode(text);
   let binary="";
@@ -350,6 +401,28 @@ async function loadPublicData(){
   }
 }
 
+/* ===== 网盘图标 ===== */
+function baiduIcon(){
+  return `
+    <svg class="drive-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 5.5C16.5 5.5 12.5 13.5 16.5 20.5C19 25 29 25 31.5 20.5C35.5 13.5 31.5 5.5 24 5.5Z"/>
+        <path d="M11.5 21.5C5 25 5.5 34 12 37.5C17 40 23 35.5 24 29"/>
+        <path d="M36.5 21.5C43 25 42.5 34 36 37.5C31 40 25 35.5 24 29"/>
+      </g>
+    </svg>
+  `;
+}
+
+function quarkIcon(){
+  return `
+    <svg class="drive-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 3.5C27.5 14 34 20.5 44.5 24C34 27.5 27.5 34 24 44.5C20.5 34 14 27.5 3.5 24C14 20.5 20.5 14 24 3.5Z"
+        fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+    </svg>
+  `;
+}
+
 /* ===== 前台渲染 ===== */
 function renderPublic(){
   renderCategoryBar();
@@ -365,18 +438,40 @@ function renderPublic(){
     return;
   }
 
-  $("resourceGrid").innerHTML=filtered.map(r=>`
-    <article class="resource-card">
-      <h3>${escapeHTML(r.title)}</h3>
-      <div class="resource-desc">${escapeHTML(r.description||"暂无介绍")}</div>
-      <div class="resource-meta"><span class="tag">${escapeHTML(r.category)}</span></div>
-      <div class="card-actions">
-        ${r.baidu!==""?`<button class="btn btn-primary copy-btn" data-copy-type="baidu" data-copy-id="${escapeHTML(r.id)}">复制百度内容</button>`:""}
-        ${r.quark!==""?`<button class="btn btn-light copy-btn" data-copy-type="quark" data-copy-id="${escapeHTML(r.id)}">复制夸克内容</button>`:""}
-      </div>
-    </article>
-  `).join("");
+  $("resourceGrid").innerHTML=filtered.map(r=>{
+    const hasBaidu=String(r.baidu??"").length>0;
+    const hasQuark=String(r.quark??"").length>0;
+
+    return `
+      <article class="resource-card">
+        <h3>${escapeHTML(r.title)}</h3>
+        <div class="resource-desc">${escapeHTML(r.description||"暂无介绍")}</div>
+        <div class="resource-meta"><span class="tag">${escapeHTML(r.category)}</span></div>
+        <div class="card-actions">
+          <button
+            class="drive-btn"
+            type="button"
+            ${hasBaidu?`data-copy-type="baidu" data-copy-id="${escapeHTML(r.id)}"`:"disabled"}
+            aria-label="百度网盘"
+          >
+            ${baiduIcon()}
+            <span>百度网盘</span>
+          </button>
+          <button
+            class="drive-btn"
+            type="button"
+            ${hasQuark?`data-copy-type="quark" data-copy-id="${escapeHTML(r.id)}"`:"disabled"}
+            aria-label="夸克网盘"
+          >
+            ${quarkIcon()}
+            <span>夸克网盘</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
+
 function renderCategoryBar(){
   const names=["全部",...new Set([
     ...appData.categories,
@@ -386,6 +481,7 @@ function renderCategoryBar(){
     <button class="category-chip ${activeCategory===name?"active":""}" data-category="${escapeHTML(name)}">${escapeHTML(name)}</button>
   `).join("");
 }
+
 async function copyText(text){
   try{
     if(navigator.clipboard&&window.isSecureContext){
@@ -423,6 +519,7 @@ async function githubRead(token){
     sha:result.sha
   };
 }
+
 async function githubSave(token,payload){
   const current=await githubRead(token);
   const clean=normalizeData(payload);
@@ -474,6 +571,7 @@ function saveSession(token){
   }));
   adminToken=token;
 }
+
 function restoreSession(){
   try{
     const raw=localStorage.getItem(SESSION_KEY);
@@ -490,18 +588,22 @@ function restoreSession(){
     return false;
   }
 }
+
 function clearSession(){
   localStorage.removeItem(SESSION_KEY);
   adminToken="";
 }
+
 function showAdmin(){
   $("loginPanel").classList.add("hidden");
   $("adminPanel").classList.remove("hidden");
 }
+
 function showLogin(){
   $("adminPanel").classList.add("hidden");
   $("loginPanel").classList.remove("hidden");
 }
+
 async function login(){
   if(busy)return;
   const token=$("tokenInput").value.trim();
@@ -525,6 +627,7 @@ async function login(){
     $("loginBtn").textContent="登录管理后台";
   }
 }
+
 async function openAdmin(){
   $("adminOverlay").classList.add("show");
   if(restoreSession()){
@@ -534,6 +637,7 @@ async function openAdmin(){
     showLogin();
   }
 }
+
 function logout(){
   if(busy)return;
   clearSession();
@@ -556,6 +660,7 @@ async function refreshAdminData(){
     setStatus("managerStatus","读取失败："+e.message,"error");
   }
 }
+
 function renderAdmin(){
   const select=$("resourceCategory");
   const selected=select.value||"其他资料";
@@ -572,6 +677,7 @@ function renderAdmin(){
 
   renderManagerList();
 }
+
 function renderManagerList(){
   const keyword=$("managerSearch").value.trim().toLowerCase();
   const resources=appData.resources.filter(r=>
@@ -637,6 +743,7 @@ function clearForm(){
   $("cancelEditBtn").classList.add("hidden");
   setStatus("formStatus","");
 }
+
 function startEdit(id){
   const resource=appData.resources.find(r=>r.id===id);
   if(!resource)return;
@@ -653,6 +760,7 @@ function startEdit(id){
   setStatus("formStatus","正在编辑："+resource.title,"info");
   $("resourceFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 async function saveResource(event){
   event.preventDefault();
   if(busy)return;
@@ -710,6 +818,7 @@ async function addCategory(){
   const ok=await commitData(next,"分类添加成功，现在可以在添加资料时选择这个分类。","categoryStatus");
   if(ok)$("newCategoryInput").value="";
 }
+
 async function deleteCategory(name){
   if(busy)return;
   if(!confirm(`确定删除分类「${name}」吗？\n该分类下的资料会归入「其他资料」，不会删除资料本身。`))return;
@@ -771,11 +880,11 @@ $("categoryBar").addEventListener("click",e=>{
 
 $("resourceGrid").addEventListener("click",e=>{
   const button=e.target.closest("[data-copy-id]");
-  if(!button)return;
+  if(!button||button.disabled)return;
   const resource=appData.resources.find(r=>r.id===button.dataset.copyId);
   if(!resource)return;
   const content=button.dataset.copyType==="baidu"?resource.baidu:resource.quark;
-  copyText(content);
+  if(content)copyText(content);
 });
 
 $("managerList").addEventListener("click",e=>{
