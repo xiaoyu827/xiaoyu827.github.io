@@ -4,104 +4,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fc">
 <title>网盘资料库</title>
 <style>
 :root{
   --bg:#f5f7fc;--surface:#fff;--ink:#20283a;--muted:#8992a5;
-  --primary:#5869e8;--primary2:#7885f5;--soft:#eef0ff;
-  --line:#e9ecf4;--green:#15966c;--red:#df5b64;
-  --shadow:0 12px 35px rgba(36,48,91,.07);
+  --primary:#5869e8;--soft:#eef0ff;--line:#e9ecf4;
+  --green:#15966c;--red:#df5b64;--shadow:0 12px 35px rgba(36,48,91,.07)
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.topbar{height:68px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.topbar{height:68px;background:#fffffff2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
 .topbar-inner{height:100%;max-width:1160px;padding:0 24px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:20px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
-.brand-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6375f5,#8e9aff);display:grid;place-items:center;color:#fff;font-size:17px}
+.brand{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6375f5,#8e9aff);display:grid;place-items:center;color:#fff}
 .top-actions{display:flex;align-items:center;gap:20px}
 .text-btn{border:0;background:none;color:#8b93a5;font-size:12px;padding:7px 0}
 .text-btn:hover{color:var(--primary)}
-.admin-link{border:1px solid var(--line);padding:8px 14px;border-radius:9px;color:#596276;text-decoration:none;font-size:13px;background:#fff}
-.admin-link:hover{border-color:#cbd1ff;color:var(--primary);background:var(--soft)}
-.container{max-width:1160px;margin:0 auto;padding:42px 24px 70px}
+.admin-link{border:1px solid var(--line);padding:8px 14px;border-radius:9px;color:#596276;background:#fff;font-size:13px}
+.container{max-width:1160px;margin:auto;padding:42px 24px 70px}
 .hero{padding:28px 30px;border-radius:18px;background:linear-gradient(115deg,#edf0ff,#f8f8ff 65%,#eef5ff);margin-bottom:25px}
-.hero h1{font-size:27px;margin:0 0 9px;letter-spacing:.3px}
+.hero h1{font-size:27px;margin:0 0 9px}
 .hero p{margin:0;color:#78829a;font-size:14px}
 .search-wrap{position:relative;margin:23px 0 20px}
-.search-wrap input{padding:15px 17px 15px 45px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 15px rgba(40,50,90,.025)}
+.search-wrap input{padding:15px 17px 15px 45px;border-radius:12px}
 .search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#9aa2b4}
 input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);outline:none}
-input:focus,textarea:focus,select:focus{border-color:#aab3ff;box-shadow:0 0 0 3px rgba(88,105,232,.09)}
-.category-bar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}
-.category-chip{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 16px;font-size:13px;color:#687287;transition:.18s}
-.category-chip:hover{border-color:#cbd1ff;color:var(--primary)}
+input:focus,textarea:focus,select:focus{border-color:#aab3ff;box-shadow:0 0 0 3px #5869e817}
+.category-bar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.category-chip{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 16px;font-size:13px;color:#687287}
 .category-chip.active{background:var(--soft);border-color:#dfe2ff;color:var(--primary);font-weight:650}
 .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.resource-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);min-width:0;transition:transform .18s,box-shadow .18s}
-.resource-card:hover{transform:translateY(-2px);box-shadow:0 15px 35px rgba(36,48,91,.1)}
+.resource-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);min-width:0;transition:.18s}
+.resource-card:hover{transform:translateY(-2px);box-shadow:0 15px 35px #24305b1a}
 .resource-card h3{font-size:16px;line-height:1.55;margin:0 0 10px;word-break:break-word}
 .resource-desc{font-size:13px;line-height:1.8;color:#818ba0;white-space:pre-wrap;word-break:break-word;min-height:22px}
 .resource-meta{margin:15px 0 12px}
 .tag{display:inline-block;font-size:11px;color:#6976d8;background:#f0f1ff;border-radius:6px;padding:5px 9px}
-.card-actions{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  width:100%;
-}
-.drive-btn{
-  width:100%;
-  min-width:0;
-  height:48px;
-  border:1px solid #dce4ff;
-  border-radius:10px;
-  background:#edf2ff;
-  color:#2864d7;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:8px 5px;
-  font-size:13px;
-  font-weight:700;
-  white-space:nowrap;
-  transition:background .18s,border-color .18s,transform .18s;
-}
-.drive-btn:not(:disabled):hover{
-  background:#dfe8ff;
-  border-color:#9db7ff;
-  transform:translateY(-1px);
-}
-.drive-btn:disabled{
-  background:#f0f1f5;
-  border-color:#e5e6ec;
-  color:#a4a9b7;
-  cursor:not-allowed;
-  opacity:1;
-}
-.drive-icon{
-  width:25px;
-  height:25px;
-  flex:0 0 25px;
-  display:block;
-}
-.drive-btn span{overflow:hidden;text-overflow:ellipsis}
+.card-actions{display:flex;gap:8px;width:100%}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-size:13px;font-weight:650;transition:.15s}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#4657d6}
+.btn-light{background:#f1f3f8;color:#596276}
+.btn-danger{background:#fff0f1;color:var(--red)}
+.copy-btn{flex:1;min-width:0;width:50%;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 6px;white-space:nowrap}
+.copy-btn.available{background:#5869e8;color:#fff}
+.copy-btn.unavailable{background:#eef0f4;color:#aeb4c0;cursor:not-allowed}
+.copy-btn svg{width:19px;height:19px;flex-shrink:0}
 .empty{grid-column:1/-1;background:#fff;border:1px dashed #dfe3ed;border-radius:14px;text-align:center;padding:65px 15px;color:var(--muted);font-size:14px}
 .loading{text-align:center;color:var(--muted);padding:55px}
 .footer{text-align:center;color:#a2a9b7;font-size:12px;padding:35px 0}
 .status{font-size:13px;line-height:1.65;margin:10px 0;white-space:pre-wrap}
-.status.success{color:var(--green)}
-.status.error{color:var(--red)}
-.status.info{color:var(--muted)}
-.overlay{position:fixed;inset:0;background:rgba(22,28,48,.52);z-index:30;display:none;overflow-y:auto;padding:24px 14px;backdrop-filter:blur(3px)}
+.status.success{color:var(--green)}.status.error{color:var(--red)}.status.info{color:var(--muted)}
+.overlay{position:fixed;inset:0;background:#161c3085;z-index:30;display:none;overflow-y:auto;padding:24px 14px;backdrop-filter:blur(3px)}
 .overlay.show{display:block}
-.modal{width:100%;max-width:820px;margin:25px auto;background:#fff;border-radius:17px;padding:25px;box-shadow:0 25px 80px rgba(0,0,0,.2);position:relative}
+.modal{width:100%;max-width:820px;margin:25px auto;background:#fff;border-radius:17px;padding:25px;box-shadow:0 25px 80px #0003;position:relative}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .modal-head h2{font-size:20px;margin:0}
 .close-btn{border:0;background:#f1f3f8;color:#737d91;width:35px;height:35px;border-radius:10px;font-size:21px}
-.close-btn:hover{background:#e8ebf4}
 .login-box{max-width:430px;margin:45px auto;padding:10px}
 .login-box h2{margin:0 0 9px;font-size:22px}
 .login-box p{font-size:13px;color:var(--muted);line-height:1.8}
@@ -130,28 +93,16 @@ textarea{min-height:90px;resize:vertical;line-height:1.6}
 .admin-top small{color:var(--muted)}
 .hidden{display:none!important}
 .section-note{font-size:12px;color:var(--muted);line-height:1.7;margin:-8px 0 15px}
-.btn{border:0;border-radius:9px;padding:10px 15px;font-size:13px;font-weight:650;transition:.15s}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn-primary{background:var(--primary);color:white}
-.btn-primary:hover{background:#4657d6}
-.btn-light{background:#f1f3f8;color:#596276}
-.btn-light:hover{background:#e9ecf5}
-.btn-danger{background:#fff0f1;color:var(--red)}
-.btn-danger:hover{background:#ffe4e6}
 @media(max-width:850px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
-  .topbar{height:60px}.topbar-inner{padding:0 14px}.brand{font-size:17px}.brand-mark{width:29px;height:29px}
-  .top-actions{gap:12px}.admin-link{padding:7px 10px}
-  .container{padding:25px 14px 45px}
-  .hero{padding:22px 19px}.hero h1{font-size:23px}
-  .resource-grid{grid-template-columns:1fr}
-  .modal{padding:17px;margin:5px auto}
-  .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
-  .manager-item{align-items:flex-start;flex-direction:column}
-  .manager-actions{width:100%}.manager-actions button{flex:1}
-  .admin-section{padding:15px}
-  .drive-btn{height:46px;font-size:12px;gap:6px}
-  .drive-icon{width:23px;height:23px;flex-basis:23px}
+ .topbar{height:60px}.topbar-inner{padding:0 14px}.brand{font-size:17px}.brand-mark{width:29px;height:29px}
+ .top-actions{gap:12px}.admin-link{padding:7px 10px}
+ .container{padding:25px 14px 45px}.hero{padding:22px 19px}.hero h1{font-size:23px}
+ .resource-grid{grid-template-columns:1fr}.modal{padding:17px;margin:5px auto}
+ .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+ .manager-item{align-items:flex-start;flex-direction:column}
+ .manager-actions{width:100%}.manager-actions button{flex:1}
+ .admin-section{padding:15px}
 }
 </style>
 </head>
@@ -172,20 +123,14 @@ textarea{min-height:90px;resize:vertical;line-height:1.6}
     <h1>发现你需要的资料</h1>
     <p>把好资料整理起来，让每一次查找都更加简单。</p>
   </section>
-
   <div class="search-wrap">
     <span class="search-icon">⌕</span>
     <input id="searchInput" type="search" placeholder="搜索资料名称、分类或关键词……">
   </div>
-
-  <div class="category-bar" id="categoryBar">
-    <button class="category-chip active" data-category="全部">全部</button>
-  </div>
-
+  <div class="category-bar" id="categoryBar"></div>
   <section class="resource-grid" id="resourceGrid">
     <div class="loading">正在加载资料……</div>
   </section>
-
   <div class="footer">网盘资料库 · 资源整理与分享</div>
 </main>
 
@@ -205,19 +150,18 @@ textarea{min-height:90px;resize:vertical;line-height:1.6}
       </div>
       <button class="btn btn-primary" id="loginBtn" style="width:100%">登录管理后台</button>
       <div class="status" id="loginStatus"></div>
-      <p>Token 需要拥有当前网站仓库的 Contents 读写权限。登录后会在本浏览器保持 30 天。</p>
+      <p>Token 需要拥有当前网站仓库的 Contents 读写权限。登录后会在本浏览器保持 30 天。请勿在公共设备上保存 Token。</p>
     </div>
 
     <div id="adminPanel" class="hidden">
       <div class="admin-top">
         <small>管理员已登录 · 登录有效期 30 天</small>
-        <button class="btn btn-light btn-small" id="logoutBtn">退出登录</button>
+        <button class="btn btn-light" id="logoutBtn">退出登录</button>
       </div>
 
       <section class="admin-section">
         <h3 class="section-title" id="resourceFormTitle">添加资料</h3>
         <p class="section-note">填写资料名称，选择分类，并按需填写网盘内容。网盘内容支持任意文字或链接，不进行格式审核。</p>
-
         <form id="resourceForm">
           <div class="form-grid">
             <div class="field">
@@ -226,9 +170,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.6}
             </div>
             <div class="field">
               <label for="resourceCategory">选择分类</label>
-              <select id="resourceCategory">
-                <option value="其他资料">其他资料</option>
-              </select>
+              <select id="resourceCategory"></select>
             </div>
             <div class="field full">
               <label for="resourceDescription">资料介绍（选填）</label>
@@ -265,7 +207,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.6}
         <p class="section-note">这里显示已经保存到 GitHub 的全部资料，可以编辑或删除。</p>
         <div class="manager-toolbar">
           <input id="managerSearch" placeholder="搜索已添加的资料……">
-          <button class="btn btn-light btn-small" id="reloadAdminBtn">重新读取</button>
+          <button class="btn btn-light" id="reloadAdminBtn">重新读取</button>
         </div>
         <div class="status" id="managerStatus"></div>
         <div class="manager-list" id="managerList"></div>
@@ -275,27 +217,39 @@ textarea{min-height:90px;resize:vertical;line-height:1.6}
 </div>
 
 <script>
-/* ===== GitHub 配置 ===== */
-const CONFIG = {
-  owner: "xiaoyu827",
-  repo: "xiaoyu827.github.io",
-  branch: "main",
-  dataPath: "data.json"
+/* =========================
+   GitHub 仓库配置
+========================= */
+const CONFIG={
+  owner:"xiaoyu827",
+  repo:"xiaoyu827.github.io",
+  branch:"main",
+  dataPath:"data.json"
 };
 
-const SESSION_KEY = "netdisk_admin_session_v3";
-const SESSION_DURATION = 30 * 24 * 60 * 60 * 1000;
+const DEFAULT_CATEGORIES=[
+  "软件破解","漫剧工作台","AI漫剧","其他资料","剪辑教程","币圈教学"
+];
 
-let appData = {categories:[],resources:[]};
-let adminToken = "";
-let editingId = null;
-let busy = false;
-let activeCategory = "全部";
+const SESSION_KEY="netdisk_admin_session_v3";
+const SESSION_DURATION=30*24*60*60*1000;
 
-const $ = id => document.getElementById(id);
+/* 前台资料缓存 */
+const PUBLIC_DATA_CACHE_KEY="netdisk_public_data_cache_v1";
 
+let appData={categories:[...DEFAULT_CATEGORIES],resources:[]};
+let adminToken="";
+let editingId=null;
+let busy=false;
+let activeCategory="全部";
+
+const $=id=>document.getElementById(id);
+
+/* =========================
+   通用工具
+========================= */
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,ch=>({
+  return String(value??"").replace(/[&<>"']/g,ch=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
 }
@@ -317,25 +271,76 @@ function setBusy(value){
     if($(id))$(id).disabled=value;
   });
   if($("saveResourceBtn")){
-    $("saveResourceBtn").textContent=value?"正在保存……":(editingId?"保存修改":"添加并发布");
+    $("saveResourceBtn").textContent=value
+      ?"正在保存……"
+      :(editingId?"保存修改":"添加并发布");
   }
 }
 
-/* 不校验、不截取、不改写用户输入的网盘内容 */
+/* =========================
+   本地缓存
+========================= */
+function readPublicDataCache(){
+  try{
+    const raw=localStorage.getItem(PUBLIC_DATA_CACHE_KEY);
+    if(!raw)return null;
+
+    const cached=JSON.parse(raw);
+    if(!cached||!cached.data)return null;
+
+    return normalizeData(cached.data);
+  }catch(error){
+    console.warn("读取本地资料缓存失败：",error);
+    return null;
+  }
+}
+
+function writePublicDataCache(data){
+  try{
+    localStorage.setItem(
+      PUBLIC_DATA_CACHE_KEY,
+      JSON.stringify({
+        savedAt:Date.now(),
+        data:stableData(data)
+      })
+    );
+  }catch(error){
+    console.warn("资料缓存写入失败：",error);
+  }
+}
+
+/* =========================
+   数据标准化
+========================= */
 function normalizeData(raw){
-  if(Array.isArray(raw))raw={categories:[],resources:raw};
-  if(!raw||typeof raw!=="object")raw={};
+  if(Array.isArray(raw)){
+    raw={categories:DEFAULT_CATEGORIES,resources:raw};
+  }
+
+  if(!raw||typeof raw!=="object"){
+    raw={};
+  }
 
   const categories=[];
-  (Array.isArray(raw.categories)?raw.categories:[]).forEach(item=>{
+  const sourceCategories=Array.isArray(raw.categories)
+    ?raw.categories
+    :DEFAULT_CATEGORIES;
+
+  sourceCategories.forEach(item=>{
     const name=String(item??"").trim().slice(0,30);
-    if(name&&name!=="全部"&&!categories.includes(name))categories.push(name);
+    if(name&&name!=="全部"&&!categories.includes(name)){
+      categories.push(name);
+    }
   });
 
   const resources=(Array.isArray(raw.resources)?raw.resources:[]).map((item,index)=>{
     const r=item||{};
     const category=String(r.category||"其他资料").trim()||"其他资料";
-    if(category!=="其他资料"&&!categories.includes(category))categories.push(category);
+
+    if(!categories.includes(category)){
+      categories.push(category);
+    }
+
     return {
       id:String(r.id||("legacy_"+index+"_"+makeId())),
       title:String(r.title||"未命名资料"),
@@ -345,6 +350,7 @@ function normalizeData(raw){
       quark:String(r.quark??"")
     };
   });
+
   return {categories,resources};
 }
 
@@ -352,12 +358,201 @@ function stableData(data){
   return {
     categories:[...data.categories],
     resources:data.resources.map(r=>({
-      id:r.id,title:r.title,category:r.category,
-      description:r.description,baidu:r.baidu,quark:r.quark
+      id:r.id,
+      title:r.title,
+      category:r.category,
+      description:r.description,
+      baidu:r.baidu,
+      quark:r.quark
     }))
   };
 }
 
+/* =========================
+   首页读取资料
+   先读取本地缓存，再更新服务器数据
+========================= */
+async function loadPublicData(){
+
+  // 第一步：有缓存就先显示缓存
+  const cachedData=readPublicDataCache();
+
+  if(cachedData){
+    appData=cachedData;
+    renderPublic();
+  }else{
+    $("resourceGrid").innerHTML=
+      '<div class="loading">正在加载资料……</div>';
+  }
+
+  try{
+    /*
+      直接访问网站自己的 data.json。
+      不再使用 raw.githubusercontent.com。
+      no-cache 表示重新验证服务器数据，但允许浏览器使用缓存机制。
+    */
+    const response=await fetch("./data.json",{
+      cache:"no-cache",
+      headers:{
+        "Accept":"application/json"
+      }
+    });
+
+    if(response.status===404){
+      appData={
+        categories:[...DEFAULT_CATEGORIES],
+        resources:[]
+      };
+    }else{
+      if(!response.ok){
+        throw new Error("读取失败，HTTP "+response.status);
+      }
+
+      const remoteData=await response.json();
+      appData=normalizeData(remoteData);
+    }
+
+    // 服务器数据读取成功，更新本地缓存
+    writePublicDataCache(appData);
+
+    // 用最新数据刷新界面
+    renderPublic();
+
+  }catch(error){
+    console.error("资料读取失败：",error);
+
+    // 网络异常，但之前有缓存，就继续显示缓存
+    if(cachedData){
+      appData=cachedData;
+      renderPublic();
+      return;
+    }
+
+    $("resourceGrid").innerHTML=`
+      <div class="empty">
+        资料加载失败：${escapeHTML(error.message)}
+        <br>请检查网络后刷新页面。
+      </div>
+    `;
+  }
+}
+
+/* =========================
+   网盘图标
+========================= */
+const BAIDU_ICON=`
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+ <circle cx="12" cy="6.2" r="3.1" fill="currentColor"/>
+ <circle cx="6.4" cy="11.2" r="3.1" fill="currentColor"/>
+ <circle cx="17.6" cy="11.2" r="3.1" fill="currentColor"/>
+ <ellipse cx="12" cy="17.3" rx="4.2" ry="3.1" fill="currentColor"/>
+</svg>`;
+
+const QUARK_ICON=`
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+ <path d="M12 1.8L14.5 9.5L22.2 12L14.5 14.5L12 22.2L9.5 14.5L1.8 12L9.5 9.5L12 1.8Z" fill="currentColor"/>
+ <path d="M18.7 2.4L19.7 5.2L22.5 6.2L19.7 7.2L18.7 10L17.7 7.2L14.9 6.2L17.7 5.2L18.7 2.4Z" fill="currentColor"/>
+</svg>`;
+
+/* =========================
+   首页渲染
+========================= */
+function renderPublic(){
+  renderCategoryBar();
+
+  const keyword=$("searchInput").value.trim().toLowerCase();
+
+  const filtered=appData.resources.filter(r=>{
+    const categoryOK=activeCategory==="全部"||r.category===activeCategory;
+    const content=[r.title,r.description,r.category].join(" ").toLowerCase();
+    return categoryOK&&content.includes(keyword);
+  });
+
+  if(!filtered.length){
+    $("resourceGrid").innerHTML=
+      '<div class="empty">暂时没有找到相关资料</div>';
+    return;
+  }
+
+  $("resourceGrid").innerHTML=filtered.map(r=>{
+    const hasBaidu=Boolean(r.baidu);
+    const hasQuark=Boolean(r.quark);
+
+    return `
+      <article class="resource-card">
+        <h3>${escapeHTML(r.title)}</h3>
+        <div class="resource-desc">${escapeHTML(r.description||"暂无介绍")}</div>
+        <div class="resource-meta">
+          <span class="tag">${escapeHTML(r.category)}</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn copy-btn ${hasBaidu?"available":"unavailable"}"
+            data-copy-type="baidu"
+            data-copy-id="${escapeHTML(r.id)}"
+            ${hasBaidu?"":"disabled"}>
+            ${BAIDU_ICON}<span>百度网盘</span>
+          </button>
+
+          <button class="btn copy-btn ${hasQuark?"available":"unavailable"}"
+            data-copy-type="quark"
+            data-copy-id="${escapeHTML(r.id)}"
+            ${hasQuark?"":"disabled"}>
+            ${QUARK_ICON}<span>夸克网盘</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderCategoryBar(){
+  const names=["全部",...new Set([
+    ...appData.categories,
+    ...appData.resources.map(r=>r.category).filter(Boolean)
+  ])];
+
+  if(activeCategory!=="全部"&&!names.includes(activeCategory)){
+    activeCategory="全部";
+  }
+
+  $("categoryBar").innerHTML=names.map(name=>`
+    <button class="category-chip ${activeCategory===name?"active":""}"
+      data-category="${escapeHTML(name)}">
+      ${escapeHTML(name)}
+    </button>
+  `).join("");
+}
+
+/* =========================
+   复制网盘内容
+========================= */
+async function copyText(text){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const area=document.createElement("textarea");
+      area.value=text;
+      area.style.position="fixed";
+      area.style.opacity="0";
+      document.body.appendChild(area);
+      area.select();
+
+      const ok=document.execCommand("copy");
+      area.remove();
+
+      if(!ok)throw new Error("复制失败");
+    }
+
+    alert("网盘分享内容已复制");
+  }catch(e){
+    alert("复制失败，请检查浏览器剪贴板权限。");
+  }
+}
+
+/* =========================
+   GitHub API
+========================= */
 function getDataUrl(){
   return `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.dataPath}`;
 }
@@ -383,136 +578,35 @@ function encodeBase64UTF8(text){
   return btoa(binary);
 }
 
-/* ===== 前台读取 ===== */
-async function loadPublicData(){
-  $("resourceGrid").innerHTML='<div class="loading">正在加载资料……</div>';
-  const url=`https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${CONFIG.dataPath}?t=${Date.now()}`;
-  try{
-    const response=await fetch(url,{cache:"no-store"});
-    if(response.status===404){
-      appData={categories:[],resources:[]};
-    }else{
-      if(!response.ok)throw new Error("读取失败，HTTP "+response.status);
-      appData=normalizeData(await response.json());
-    }
-    renderPublic();
-  }catch(error){
-    $("resourceGrid").innerHTML=`<div class="empty">资料加载失败：${escapeHTML(error.message)}<br>请点击顶部刷新页面重试。</div>`;
-  }
-}
-
-/* ===== 网盘图标 ===== */
-function baiduIcon(){
-  return `
-    <svg class="drive-icon" viewBox="0 0 48 48" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 5.5C16.5 5.5 12.5 13.5 16.5 20.5C19 25 29 25 31.5 20.5C35.5 13.5 31.5 5.5 24 5.5Z"/>
-        <path d="M11.5 21.5C5 25 5.5 34 12 37.5C17 40 23 35.5 24 29"/>
-        <path d="M36.5 21.5C43 25 42.5 34 36 37.5C31 40 25 35.5 24 29"/>
-      </g>
-    </svg>
-  `;
-}
-
-function quarkIcon(){
-  return `
-    <svg class="drive-icon" viewBox="0 0 48 48" aria-hidden="true">
-      <path d="M24 3.5C27.5 14 34 20.5 44.5 24C34 27.5 27.5 34 24 44.5C20.5 34 14 27.5 3.5 24C14 20.5 20.5 14 24 3.5Z"
-        fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
-    </svg>
-  `;
-}
-
-/* ===== 前台渲染 ===== */
-function renderPublic(){
-  renderCategoryBar();
-  const keyword=$("searchInput").value.trim().toLowerCase();
-  const filtered=appData.resources.filter(r=>{
-    const categoryOK=activeCategory==="全部"||r.category===activeCategory;
-    const content=[r.title,r.description,r.category].join(" ").toLowerCase();
-    return categoryOK&&content.includes(keyword);
-  });
-
-  if(!filtered.length){
-    $("resourceGrid").innerHTML='<div class="empty">暂时没有找到相关资料</div>';
-    return;
-  }
-
-  $("resourceGrid").innerHTML=filtered.map(r=>{
-    const hasBaidu=String(r.baidu??"").length>0;
-    const hasQuark=String(r.quark??"").length>0;
-
-    return `
-      <article class="resource-card">
-        <h3>${escapeHTML(r.title)}</h3>
-        <div class="resource-desc">${escapeHTML(r.description||"暂无介绍")}</div>
-        <div class="resource-meta"><span class="tag">${escapeHTML(r.category)}</span></div>
-        <div class="card-actions">
-          <button
-            class="drive-btn"
-            type="button"
-            ${hasBaidu?`data-copy-type="baidu" data-copy-id="${escapeHTML(r.id)}"`:"disabled"}
-            aria-label="百度网盘"
-          >
-            ${baiduIcon()}
-            <span>百度网盘</span>
-          </button>
-          <button
-            class="drive-btn"
-            type="button"
-            ${hasQuark?`data-copy-type="quark" data-copy-id="${escapeHTML(r.id)}"`:"disabled"}
-            aria-label="夸克网盘"
-          >
-            ${quarkIcon()}
-            <span>夸克网盘</span>
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-function renderCategoryBar(){
-  const names=["全部",...new Set([
-    ...appData.categories,
-    ...appData.resources.map(r=>r.category).filter(Boolean)
-  ])];
-  $("categoryBar").innerHTML=names.map(name=>`
-    <button class="category-chip ${activeCategory===name?"active":""}" data-category="${escapeHTML(name)}">${escapeHTML(name)}</button>
-  `).join("");
-}
-
-async function copyText(text){
-  try{
-    if(navigator.clipboard&&window.isSecureContext){
-      await navigator.clipboard.writeText(text);
-    }else{
-      const area=document.createElement("textarea");
-      area.value=text;
-      area.style.position="fixed";
-      area.style.opacity="0";
-      document.body.appendChild(area);
-      area.select();
-      const ok=document.execCommand("copy");
-      area.remove();
-      if(!ok)throw new Error("复制失败");
-    }
-    alert("内容已复制");
-  }catch(e){
-    alert("复制失败，请检查浏览器剪贴板权限。");
-  }
-}
-
-/* ===== GitHub 读取与写入 ===== */
+/* 从 GitHub 读取最新数据 */
 async function githubRead(token){
-  const response=await fetch(getDataUrl()+"?t="+Date.now(),{
-    headers:headers(token),cache:"no-store"
-  });
-  if(response.status===404)return {data:{categories:[],resources:[]},sha:null};
+  const response=await fetch(
+    getDataUrl()+"?ref="+encodeURIComponent(CONFIG.branch)+"&t="+Date.now(),
+    {
+      headers:headers(token),
+      cache:"no-store"
+    }
+  );
+
+  if(response.status===404){
+    return {
+      data:{
+        categories:[...DEFAULT_CATEGORIES],
+        resources:[]
+      },
+      sha:null
+    };
+  }
 
   const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.message||"GitHub 读取失败，HTTP "+response.status);
-  if(!result.content)throw new Error("GitHub 没有返回 data.json 内容。");
+
+  if(!response.ok){
+    throw new Error(result.message||"GitHub 读取失败，HTTP "+response.status);
+  }
+
+  if(!result.content){
+    throw new Error("GitHub 没有返回 data.json 内容。");
+  }
 
   return {
     data:normalizeData(JSON.parse(decodeBase64UTF8(result.content))),
@@ -520,55 +614,84 @@ async function githubRead(token){
   };
 }
 
+/* 保存到 GitHub 并回读验证 */
 async function githubSave(token,payload){
   const current=await githubRead(token);
   const clean=normalizeData(payload);
+
   const body={
     message:"Update netdisk resource library",
     content:encodeBase64UTF8(JSON.stringify(stableData(clean),null,2)),
     branch:CONFIG.branch
   };
-  if(current.sha)body.sha=current.sha;
+
+  if(current.sha){
+    body.sha=current.sha;
+  }
 
   const response=await fetch(getDataUrl(),{
     method:"PUT",
-    headers:{...headers(token),"Content-Type":"application/json"},
+    headers:{
+      ...headers(token),
+      "Content-Type":"application/json"
+    },
     body:JSON.stringify(body)
   });
+
   const result=await response.json().catch(()=>({}));
+
   if(!response.ok){
     if(response.status===409||response.status===422){
       throw new Error("文件可能已被其他操作修改，请先重新读取再试。");
     }
+
     throw new Error(result.message||"GitHub 保存失败，HTTP "+response.status);
   }
 
   let verified=false;
   let verifyError="";
+
   for(let i=0;i<5;i++){
     try{
       const check=await githubRead(token);
-      if(JSON.stringify(stableData(check.data))===JSON.stringify(stableData(clean))){
+
+      if(
+        JSON.stringify(stableData(check.data))===
+        JSON.stringify(stableData(clean))
+      ){
         verified=true;
         break;
       }
-    }catch(e){verifyError=e.message;}
+    }catch(e){
+      verifyError=e.message;
+    }
+
     await new Promise(resolve=>setTimeout(resolve,1000));
   }
+
   if(!verified){
-    const error=new Error("GitHub 已接受保存请求，但暂时无法完成回读核对。请点击「重新读取」确认远端数据，不要立即重复提交。"+(verifyError?"\n"+verifyError:""));
+    const error=new Error(
+      "GitHub 已接受保存请求，但暂时无法完成回读核对。请点击「重新读取」确认远端数据，不要立即重复提交。"+
+      (verifyError?"\n"+verifyError:"")
+    );
+
     error.committed=true;
     error.payload=clean;
     throw error;
   }
+
   return clean;
 }
 
-/* ===== 登录状态 ===== */
+/* =========================
+   登录状态：保持30天
+========================= */
 function saveSession(token){
   localStorage.setItem(SESSION_KEY,JSON.stringify({
-    token,expiresAt:Date.now()+SESSION_DURATION
+    token,
+    expiresAt:Date.now()+SESSION_DURATION
   }));
+
   adminToken=token;
 }
 
@@ -576,13 +699,21 @@ function restoreSession(){
   try{
     const raw=localStorage.getItem(SESSION_KEY);
     if(!raw)return false;
+
     const session=JSON.parse(raw);
-    if(!session.token||!session.expiresAt||Date.now()>session.expiresAt){
+
+    if(
+      !session.token||
+      !session.expiresAt||
+      Date.now()>session.expiresAt
+    ){
       localStorage.removeItem(SESSION_KEY);
       return false;
     }
+
     adminToken=session.token;
     return true;
+
   }catch(e){
     localStorage.removeItem(SESSION_KEY);
     return false;
@@ -604,32 +735,41 @@ function showLogin(){
   $("loginPanel").classList.remove("hidden");
 }
 
+/* 登录 */
 async function login(){
   if(busy)return;
+
   const token=$("tokenInput").value.trim();
+
   if(!token){
     setStatus("loginStatus","请先输入 GitHub Token。","error");
     return;
   }
+
   $("loginBtn").disabled=true;
   $("loginBtn").textContent="正在验证……";
   setStatus("loginStatus","正在验证仓库访问权限……");
+
   try{
     await githubRead(token);
     saveSession(token);
     $("tokenInput").value="";
     showAdmin();
     await refreshAdminData();
+
   }catch(e){
     setStatus("loginStatus","登录失败："+e.message,"error");
+
   }finally{
     $("loginBtn").disabled=false;
     $("loginBtn").textContent="登录管理后台";
   }
 }
 
+/* 打开后台 */
 async function openAdmin(){
   $("adminOverlay").classList.add("show");
+
   if(restoreSession()){
     showAdmin();
     await refreshAdminData();
@@ -638,127 +778,193 @@ async function openAdmin(){
   }
 }
 
+/* 退出登录 */
 function logout(){
   if(busy)return;
+
   clearSession();
   editingId=null;
   clearForm();
   showLogin();
+
   setStatus("loginStatus","已退出登录。","info");
 }
 
-/* ===== 管理后台渲染 ===== */
+/* =========================
+   后台数据读取
+========================= */
 async function refreshAdminData(){
   if(!adminToken||busy)return;
+
   try{
     const result=await githubRead(adminToken);
     appData=normalizeData(result.data);
+
+    // 后台读取成功，同步更新前台缓存
+    writePublicDataCache(appData);
+
     renderPublic();
     renderAdmin();
+
     setStatus("managerStatus","已从 GitHub 重新读取最新资料。","success");
+
   }catch(e){
     setStatus("managerStatus","读取失败："+e.message,"error");
   }
 }
 
+/* 后台界面渲染 */
 function renderAdmin(){
   const select=$("resourceCategory");
   const selected=select.value||"其他资料";
-  select.innerHTML='<option value="其他资料">其他资料</option>'+
-    appData.categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
-  select.value=appData.categories.includes(selected)?selected:"其他资料";
 
-  $("adminCategoryList").innerHTML=appData.categories.length?
-    appData.categories.map(c=>`
-      <span class="category-item">${escapeHTML(c)}
-        <button type="button" data-delete-category="${escapeHTML(c)}" title="删除分类">×</button>
+  select.innerHTML=appData.categories.map(c=>
+    `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
+  ).join("");
+
+  select.value=appData.categories.includes(selected)
+    ?selected
+    :(appData.categories.includes("其他资料")
+      ?"其他资料"
+      :(appData.categories[0]||""));
+
+  $("adminCategoryList").innerHTML=appData.categories.length
+    ?appData.categories.map(c=>`
+      <span class="category-item">
+        ${escapeHTML(c)}
+        <button type="button"
+          data-delete-category="${escapeHTML(c)}"
+          title="删除分类">×</button>
       </span>
-    `).join(""):'<span style="font-size:12px;color:var(--muted)">还没有分类，请在上方添加。</span>';
+    `).join("")
+    :'<span style="font-size:12px;color:var(--muted)">还没有分类。</span>';
 
   renderManagerList();
 }
 
+/* 资料管理列表 */
 function renderManagerList(){
   const keyword=$("managerSearch").value.trim().toLowerCase();
+
   const resources=appData.resources.filter(r=>
     [r.title,r.category,r.description].join(" ").toLowerCase().includes(keyword)
   );
+
   if(!resources.length){
-    $("managerList").innerHTML='<div class="empty" style="padding:30px">暂无资料</div>';
+    $("managerList").innerHTML=
+      '<div class="empty" style="padding:30px">暂无资料</div>';
     return;
   }
+
   $("managerList").innerHTML=resources.map(r=>`
     <div class="manager-item">
       <div class="manager-info">
         <strong>${escapeHTML(r.title)}</strong>
-        <span>${escapeHTML(r.category)} · ${r.baidu!==""?"百度内容 ":""}${r.quark!==""?"夸克内容":""}</span>
+        <span>
+          ${escapeHTML(r.category)}
+          · ${r.baidu?"百度内容 ":""}
+          ${r.quark?"夸克内容":""}
+        </span>
       </div>
+
       <div class="manager-actions">
-        <button class="btn btn-light btn-small" data-edit="${escapeHTML(r.id)}">编辑</button>
-        <button class="btn btn-danger btn-small" data-delete="${escapeHTML(r.id)}">删除</button>
+        <button class="btn btn-light" data-edit="${escapeHTML(r.id)}">编辑</button>
+        <button class="btn btn-danger" data-delete="${escapeHTML(r.id)}">删除</button>
       </div>
     </div>
   `).join("");
 }
 
-/* ===== 统一保存 ===== */
+/* =========================
+   数据保存统一入口
+========================= */
 async function commitData(nextData,successMessage,statusId="managerStatus"){
   if(busy){
     setStatus(statusId,"正在保存，请稍候。","info");
     return false;
   }
+
   const previous=appData;
   setBusy(true);
+
   try{
     const saved=await githubSave(adminToken,nextData);
     appData=normalizeData(saved);
+
+    // 保存成功后同步本地缓存
+    writePublicDataCache(appData);
+
     renderPublic();
     renderAdmin();
+
     setStatus(statusId,successMessage,"success");
     return true;
+
   }catch(e){
+
     if(e.committed&&e.payload){
       appData=normalizeData(e.payload);
       renderPublic();
       renderAdmin();
+
       setStatus(statusId,e.message,"error");
+
     }else{
       appData=previous;
       renderPublic();
       renderAdmin();
-      setStatus(statusId,"保存失败，原有资料已保留。\n"+e.message,"error");
+
+      setStatus(
+        statusId,
+        "保存失败，原有资料已保留。\n"+e.message,
+        "error"
+      );
     }
+
     return false;
+
   }finally{
     setBusy(false);
   }
 }
 
-/* ===== 添加与编辑资料 ===== */
+/* =========================
+   添加和编辑资料
+========================= */
 function clearForm(){
   $("resourceForm").reset();
+
   editingId=null;
   $("resourceFormTitle").textContent="添加资料";
   $("saveResourceBtn").textContent="添加并发布";
   $("cancelEditBtn").classList.add("hidden");
+
   setStatus("formStatus","");
 }
 
 function startEdit(id){
   const resource=appData.resources.find(r=>r.id===id);
   if(!resource)return;
+
   editingId=id;
   renderAdmin();
+
   $("resourceTitle").value=resource.title;
   $("resourceDescription").value=resource.description;
   $("baiduInput").value=resource.baidu;
   $("quarkInput").value=resource.quark;
-  $("resourceCategory").value=resource.category||"其他资料";
+  $("resourceCategory").value=resource.category;
+
   $("resourceFormTitle").textContent="编辑资料";
   $("saveResourceBtn").textContent="保存修改";
   $("cancelEditBtn").classList.remove("hidden");
+
   setStatus("formStatus","正在编辑："+resource.title,"info");
-  $("resourceFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+
+  $("resourceFormTitle").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
 
 async function saveResource(event){
@@ -778,129 +984,235 @@ async function saveResource(event){
 
   const resource={
     id:editingId||makeId(),
-    title,category,description,baidu,quark
+    title,
+    category,
+    description,
+    baidu,
+    quark
   };
+
   const next=normalizeData(appData);
+
   if(editingId){
-    next.resources=next.resources.map(r=>r.id===editingId?resource:r);
+    next.resources=next.resources.map(r=>
+      r.id===editingId?resource:r
+    );
   }else{
     next.resources.unshift(resource);
   }
-  if(category!=="其他资料"&&!next.categories.includes(category))next.categories.push(category);
+
+  if(!next.categories.includes(category)){
+    next.categories.push(category);
+  }
 
   const wasEditing=Boolean(editingId);
+
   const ok=await commitData(
     next,
-    wasEditing?"修改成功，前台和资料管理已同步更新。":"添加成功，资料已保存，前台和资料管理已同步更新。",
+    wasEditing
+      ?"修改成功，前台和资料管理已同步更新。"
+      :"添加成功，资料已保存，前台和资料管理已同步更新。",
     "formStatus"
   );
+
   if(ok)clearForm();
 }
 
-/* ===== 分类管理 ===== */
+/* =========================
+   分类管理
+========================= */
 async function addCategory(){
   if(busy)return;
+
   const name=$("newCategoryInput").value.trim();
+
   if(!name){
     setStatus("categoryStatus","请输入分类名称。","error");
     return;
   }
-  if(name==="全部"||name==="其他资料"){
-    setStatus("categoryStatus","这个名称为系统保留名称，请换一个名称。","error");
+
+  if(name==="全部"){
+    setStatus("categoryStatus","“全部”为系统保留名称。","error");
     return;
   }
+
   if(appData.categories.includes(name)){
     setStatus("categoryStatus","这个分类已经存在。","error");
     return;
   }
+
   const next=normalizeData(appData);
   next.categories.push(name);
-  const ok=await commitData(next,"分类添加成功，现在可以在添加资料时选择这个分类。","categoryStatus");
-  if(ok)$("newCategoryInput").value="";
+
+  const ok=await commitData(
+    next,
+    "分类添加成功，现在可以在添加资料时选择这个分类。",
+    "categoryStatus"
+  );
+
+  if(ok){
+    $("newCategoryInput").value="";
+  }
 }
 
 async function deleteCategory(name){
   if(busy)return;
-  if(!confirm(`确定删除分类「${name}」吗？\n该分类下的资料会归入「其他资料」，不会删除资料本身。`))return;
+
+  if(!confirm(
+    `确定删除分类「${name}」吗？\n该分类下的资料会归入「其他资料」，不会删除资料本身。`
+  )){
+    return;
+  }
+
   const next=normalizeData(appData);
+
   next.categories=next.categories.filter(c=>c!==name);
+
   next.resources=next.resources.map(r=>({
-    ...r,category:r.category===name?"其他资料":r.category
+    ...r,
+    category:r.category===name?"其他资料":r.category
   }));
-  await commitData(next,"分类已删除，原分类下的资料已归入「其他资料」。","categoryStatus");
+
+  if(!next.categories.includes("其他资料")){
+    next.categories.push("其他资料");
+  }
+
+  await commitData(
+    next,
+    "分类已删除，原分类下的资料已归入「其他资料」。",
+    "categoryStatus"
+  );
 }
 
-/* ===== 删除资料 ===== */
+/* =========================
+   删除资料
+========================= */
 async function deleteResource(id){
   if(busy)return;
+
   const resource=appData.resources.find(r=>r.id===id);
   if(!resource)return;
-  if(!confirm(`确定删除「${resource.title}」吗？\n删除后将同步从 GitHub 数据中移除。`))return;
+
+  if(!confirm(
+    `确定删除「${resource.title}」吗？\n删除后将同步从 GitHub 数据中移除。`
+  )){
+    return;
+  }
 
   const next=normalizeData(appData);
   next.resources=next.resources.filter(r=>r.id!==id);
+
   const ok=await commitData(
     next,
     "删除成功：资料已从 GitHub 保存的数据中移除，首页和资料管理已同步更新。",
     "managerStatus"
   );
-  if(ok&&editingId===id)clearForm();
+
+  if(ok&&editingId===id){
+    clearForm();
+  }
 }
 
-/* ===== 事件绑定 ===== */
-$("refreshPageBtn").addEventListener("click",()=>location.reload());
+/* =========================
+   页面事件
+========================= */
+$("refreshPageBtn").addEventListener("click",()=>{
+  // 强制重新加载页面资源
+  location.reload();
+});
+
 $("searchInput").addEventListener("input",renderPublic);
 $("managerSearch").addEventListener("input",renderManagerList);
-$("adminEntry").addEventListener("click",openAdmin);
-$("closeAdmin").addEventListener("click",()=>$("adminOverlay").classList.remove("show"));
 
-/* 不允许点击弹窗内部或遮罩区域意外关闭后台。
-   只有点击右上角关闭按钮才关闭。 */
+$("adminEntry").addEventListener("click",openAdmin);
+
+$("closeAdmin").addEventListener("click",()=>{
+  $("adminOverlay").classList.remove("show");
+});
+
+// 弹窗内部点击不关闭弹窗，只有右上角 X 能关闭
 $("adminModal").addEventListener("click",e=>e.stopPropagation());
 
 $("loginBtn").addEventListener("click",login);
+
 $("tokenInput").addEventListener("keydown",e=>{
   if(e.key==="Enter")login();
 });
+
 $("logoutBtn").addEventListener("click",logout);
+
 $("resourceForm").addEventListener("submit",saveResource);
+
 $("cancelEditBtn").addEventListener("click",clearForm);
+
 $("addCategoryBtn").addEventListener("click",addCategory);
+
 $("newCategoryInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();addCategory();}
+  if(e.key==="Enter"){
+    e.preventDefault();
+    addCategory();
+  }
 });
+
 $("reloadAdminBtn").addEventListener("click",refreshAdminData);
 
+/* 首页分类筛选 */
 $("categoryBar").addEventListener("click",e=>{
   const button=e.target.closest("[data-category]");
   if(!button)return;
+
   activeCategory=button.dataset.category;
   renderPublic();
 });
 
+/* 百度和夸克复制按钮 */
 $("resourceGrid").addEventListener("click",e=>{
   const button=e.target.closest("[data-copy-id]");
   if(!button||button.disabled)return;
-  const resource=appData.resources.find(r=>r.id===button.dataset.copyId);
+
+  const resource=appData.resources.find(
+    r=>r.id===button.dataset.copyId
+  );
+
   if(!resource)return;
-  const content=button.dataset.copyType==="baidu"?resource.baidu:resource.quark;
-  if(content)copyText(content);
+
+  const content=button.dataset.copyType==="baidu"
+    ?resource.baidu
+    :resource.quark;
+
+  if(content){
+    copyText(content);
+  }
 });
 
+/* 编辑和删除 */
 $("managerList").addEventListener("click",e=>{
   const editButton=e.target.closest("[data-edit]");
   const deleteButton=e.target.closest("[data-delete]");
-  if(editButton)startEdit(editButton.dataset.edit);
-  if(deleteButton)deleteResource(deleteButton.dataset.delete);
+
+  if(editButton){
+    startEdit(editButton.dataset.edit);
+  }
+
+  if(deleteButton){
+    deleteResource(deleteButton.dataset.delete);
+  }
 });
 
+/* 删除分类 */
 $("adminCategoryList").addEventListener("click",e=>{
   const button=e.target.closest("[data-delete-category]");
-  if(button)deleteCategory(button.dataset.deleteCategory);
+
+  if(button){
+    deleteCategory(button.dataset.deleteCategory);
+  }
 });
 
-/* ===== 初始化 ===== */
+/* =========================
+   启动网站
+========================= */
 loadPublicData();
+
 </script>
 </body>
 </html>
